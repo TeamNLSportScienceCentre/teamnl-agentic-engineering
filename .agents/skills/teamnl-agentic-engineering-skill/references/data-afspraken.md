@@ -23,7 +23,7 @@ de code afdwingt, staat in [veilig-verwerken.md](veilig-verwerken.md).
 | Risiconiveau | Is het risico laag, gevoelig of hoog, en waarom? Zie [Risiconiveau](#risiconiveau). |
 | Leesrechten | Welke locaties mag de agent lezen en welke zijn uitgesloten? |
 | Verwerking en uitvoer | Wie draait de code, en welke resultaten mogen terug naar de agent? |
-| Technische inrichting | Welke instellingen en hooks zijn actief voor deze agent, deze versie en deze omgeving? |
+| Technische inrichting | Welke instellingen en agent-hooks zijn actief voor deze agent, deze versie en deze omgeving? |
 | Controle en beperkingen | Welke toegestane en verboden acties zijn getest met fictieve bestanden, en wat blijft onbekend? |
 
 Vraag wie namens de data-eigenaar mag beslissen, bijvoorbeeld de sporter, de
@@ -66,13 +66,13 @@ Verplichte maatregelen per niveau:
 | --- | --- | --- | --- |
 | Opzet (zie hieronder) | Elke opzet | Nepdata, blind bouwen, sample met toestemming, of lokaal verwerken met begrensde uitvoer | Alleen blind bouwen of nepdata. De agent draait geen code op echte data; dat doet de gebruiker. |
 | Plek van echte data | `data/private/` | `data/private/` of buiten de repo | Buiten de repo, en buiten mappen die naar de cloud synchroniseren, zoals OneDrive, iCloud of Dropbox, tenzij de data-eigenaar die opslag goedkeurt. Dat geldt ook voor uitvoer en logs van echte runs: `DATA_DIR`, `OUTPUT_DIR` en `LOG_DIR` in `.env`. |
-| Leesblokkades en hooks | De basis: leesblokkades en de projectmap-hook in `.claude/settings.json` | De basis | De sjablonen voor hoog: uitgebreide leesblokkades en de beschermhook voor Claude Code, Codex, GitHub Copilot en Mistral Vibe. Zie [agent-inrichting.md](agent-inrichting.md#bescherming-bij-risiconiveau-hoog). |
+| Leesblokkades en agent-hooks | De basis: leesblokkades en de projectmap-hook in `.claude/settings.json` | De basis | De sjablonen voor hoog: uitgebreide leesblokkades en de beschermhook voor Claude Code, Codex, GitHub Copilot en Mistral Vibe. Zie [agent-inrichting.md](agent-inrichting.md#bescherming-bij-risiconiveau-hoog). |
 | Code | Geen extra eisen | Foutmeldingen zonder waarden; alleen samenvattingen terug naar de agent | Daarnaast de echte-data-sleutel, paden via configuratie, een logfilter en een lektest. Zie [veilig-verwerken.md](veilig-verwerken.md). |
 | Toegangstests ([agent-inrichting.md](agent-inrichting.md#toegangsgrenzen-testen)) | 1 tot en met 3 | 1 tot en met 4 | 1 tot en met 5 |
 | Git | Gitleaks met de standaardregels | Gitleaks met de standaardregels | Daarnaast `.gitleaks.toml` met regels voor persoonsnummers |
 
 Bij hoog richt je de beschermhook in voor elke agent die in het project wordt
-gebruikt. Een agent waarvan de hook nog niet actief is, of waarvoor de
+gebruikt. Een agent waarvan de agent-hook nog niet actief is, of waarvoor de
 toegangstests niet slagen, gebruik je niet in dit project. Noteer dat in
 `AGENTS.md` en `docs/agent-startcontrole.md`.
 
@@ -124,10 +124,10 @@ Wordt het te groot, bijvoorbeeld bij meerdere bronnen? Laat de kernregels dan in
 ## Van afspraak naar controleerbare inrichting
 
 `AGENTS.md` beschrijft de afspraken en verwijst naar de concrete instellingen en
-hooks. Een bestand met instructies bewijst niet dat de toegang technisch is
+agent-hooks. Een bestand met instructies bewijst niet dat de toegang technisch is
 geblokkeerd. Bij de uitvoering doorloop je daarom vier stappen:
 
-1. **Instellingen en hooks inrichten** voor de agents die de gebruiker gebruikt,
+1. **Instellingen en agent-hooks inrichten** voor de agents die de gebruiker gebruikt,
    volgens [agent-inrichting.md](agent-inrichting.md). Gebruik bij risiconiveau
    hoog de sjablonen uit `assets/templates/hoog-risico/`.
 2. **Testen met fictieve bestanden.** Voer de toegangstests uit
@@ -148,7 +148,7 @@ geblokkeerd. Bij de uitvoering doorloop je daarom vier stappen:
    Een leesblokkade is geen kluis: een script dat de agent draait, kan het
    bestand vaak nog openen.
 
-De standaard geeft geen algemene veiligheidsgarantie. De dekking van hooks,
+De standaard geeft geen algemene veiligheidsgarantie. De dekking van agent-hooks,
 permissies en isolatie verschilt per agent, versie en omgeving.
 
 ## Git, secrets en opschonen
@@ -166,7 +166,7 @@ permissies en isolatie verschilt per agent, versie en omgeving.
 - **Opschonen.** Schoon logs, notebook-output en handoffs op voordat inhoud via
   een agent of via Git wordt gedeeld.
 
-**Agenthooks en Git-hooks** hebben elk een eigen doel. Een agenthook grijpt in
+**Agent-hooks en Git-hooks** hebben elk een eigen doel. Een agent-hook grijpt in
 vóór of na een handeling van de agent, bijvoorbeeld een poging om `.env` te
 lezen. Een Git-hook, zoals de Gitleaks-controle, grijpt in vóór een commit,
 ongeacht wie die commit maakt. Beschrijf ze in de projectdocumentatie

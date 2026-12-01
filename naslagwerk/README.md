@@ -71,7 +71,7 @@ Gegroepeerd naar het probleem dat het oplost.
 | | [Permissies en guardrails](agent/permissies-en-guardrails.md) | 1 |
 | | [Minder toestemmingsvragen, zonder risico](agent/minder-toestemmingsvragen.md) | 1 |
 | | [Data access: wat ziet je agent van je data?](agent/data-access.md) | 1 |
-| | [Hooks: de agent technisch tegenhouden](agent/hooks.md) | 2 |
+| | [Agent-hooks: de agent technisch tegenhouden](agent/hooks.md) | 2 |
 | **Grip** — *begrijp en controleer je wat er gebeurt?* | [Grip op wat je agent maakt](agent/grip-op-agentcode.md) | 1 |
 | | [Fouten oplossen met je agent](agent/debuggen.md) | 1 |
 | | [Wanneer is het af?](agent/wanneer-is-het-af.md) | 1 |

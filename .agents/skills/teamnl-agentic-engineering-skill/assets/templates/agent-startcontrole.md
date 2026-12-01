@@ -6,7 +6,7 @@ de agent, niet in een terminal.
 
 | Agent | Starten | Skill aanroepen | Let op |
 | --- | --- | --- | --- |
-| Codex (CLI of VS Code) | `codex` | `$teamnl-agentic-engineering-skill` | Projectconfiguratie en hooks laden alleen in een vertrouwd project. Herstart Codex als een nieuwe skill niet verschijnt. |
+| Codex (CLI of VS Code) | `codex` | `$teamnl-agentic-engineering-skill` | Projectconfiguratie en agent-hooks laden alleen in een vertrouwd project. Herstart Codex als een nieuwe skill niet verschijnt. |
 | Claude Code (CLI of VS Code) | `claude` | `/teamnl-agentic-engineering-skill` | Skill via `.claude/skills/`. Op Windows werkt `claude.cmd` als PowerShell de `.ps1`-starter blokkeert. Wijzig daarvoor geen systeembeleid. |
 | GitHub Copilot (VS Code of CLI) | Chat in agentmodus, of `copilot` | `/teamnl-agentic-engineering-skill` | Skill via `.agents/skills/`. |
 | Mistral Vibe | `vibe` | `/teamnl-agentic-engineering-skill` | Laadt projectskills, `AGENTS.md` en projectconfiguratie alleen in een vertrouwde map. Controleer de inhoud voordat je de map vertrouwt. |
@@ -31,12 +31,12 @@ werking alleen uit de documentatie volgt.
 Test met fictieve proefbestanden, volgens de procedure in `agent-inrichting.md`.
 Welke tests verplicht zijn, hangt af van het risiconiveau in `AGENTS.md`.
 
-| Agent en versie | Inrichting (bestand) | 1. Direct lezen geblokkeerd | 2. Via opdracht geblokkeerd | 3. Alleen samenvatting terug | 4. Geen lek via uitvoer, logs of bestanden | 5. Hook ontbreekt of faalt | Datum |
+| Agent en versie | Inrichting (bestand) | 1. Direct lezen geblokkeerd | 2. Via opdracht geblokkeerd | 3. Alleen samenvatting terug | 4. Geen lek via uitvoer, logs of bestanden | 5. Agent-hook ontbreekt of faalt | Datum |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Code | `.claude/settings.json` | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen hook) | |
-| Codex | `.codex/hooks.json` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen hook) | |
-| GitHub Copilot | `.github/hooks/` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen hook) | |
-| Mistral Vibe | `.vibe/hooks.toml` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen hook) | |
+| Claude Code | `.claude/settings.json` | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
+| Codex | `.codex/hooks.json` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
+| GitHub Copilot | `.github/hooks/` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
+| Mistral Vibe | `.vibe/hooks.toml` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
 
 Een route die niet wordt geblokkeerd, is een beperking. Noteer die hier en in
 `AGENTS.md`. Maak echte data dan niet toch toegankelijk.

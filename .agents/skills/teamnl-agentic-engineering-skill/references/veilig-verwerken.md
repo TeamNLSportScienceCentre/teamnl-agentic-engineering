@@ -1,6 +1,6 @@
 # Veilig verwerken van gevoelige data
 
-Leesblokkades en hooks bepalen wat de agent mag openen. Ze houden niet tegen wat
+Leesblokkades en agent-hooks bepalen wat de agent mag openen. Ze houden niet tegen wat
 de code zelf naar buiten brengt. Een script kan een paspoortnummer naar het
 scherm printen, in een log zetten, in een tijdelijk bestand schrijven of in een
 foutmelding tonen. Bij risiconiveau gevoelig en hoog bouwt de agent daarom de

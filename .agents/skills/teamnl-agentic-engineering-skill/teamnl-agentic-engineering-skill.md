@@ -317,7 +317,7 @@ De kern daarvan:
   en toetst het resultaat aan de minimale vereisten.
 - Werk buiten het plan niets uit. Is meer nodig? Stel dan eerst een aanpassing
   van hetzelfde plan voor.
-- Leg data-afspraken vast. Richt de instellingen, hooks en codemaatregelen in
+- Leg data-afspraken vast. Richt de instellingen, agent-hooks en codemaatregelen in
   die bij het risiconiveau horen. Controleer ze met fictieve bestanden, vóór
   werk dat ervan afhangt. Zie [data-afspraken.md](references/data-afspraken.md),
   [agent-inrichting.md](references/agent-inrichting.md) en
@@ -340,7 +340,7 @@ De kern daarvan:
   pas na akkoord vast in `AGENTS.md` en `docs/decisions.md`. Dat geldt ook voor
   een map buiten de repository: die komt pas na akkoord in
   `.claude/toegestane-mappen.txt`.
-- **Hooks per project.** Hooks horen in het project, niet in de instellingen van
+- **Agent-hooks per project.** Agent-hooks horen in het project, niet in de instellingen van
   de gebruiker. Zo gelden ze alleen waar ze zijn afgesproken. Staat er een
   globale versie van de projectmap-hook? Stel dan voor om die te verwijderen.
 - **Installeren.** Wil je iets installeren of buiten de repository wijzigen?

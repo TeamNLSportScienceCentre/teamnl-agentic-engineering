@@ -20,7 +20,7 @@ Je agent werkt met jouw rechten. Ben je in VS Code of in de terminal ingelogd op
 ## Zo begin je
 1. **Scheid omgevingen:** een ontwikkel-workspace met testdata, los van productie.
 2. **Minste rechten:** log voor ontwikkelwerk in met een account of rol die alleen bij die testomgeving kan, het liefst alleen lezen.
-3. **Leg vast wat de agent mag** in [`AGENTS.md`](../repo/agents-md.md) en dwing het af met [permissies](permissies-en-guardrails.md) of [hooks](hooks.md), bijvoorbeeld: `az`-opdrachten altijd eerst vragen.
+3. **Leg vast wat de agent mag** in [`AGENTS.md`](../repo/agents-md.md) en dwing het af met [permissies](permissies-en-guardrails.md) of [agent-hooks](hooks.md), bijvoorbeeld: `az`-opdrachten altijd eerst vragen.
 4. **Laat de agent code schrijven, draai hem zelf:** de agent maakt het script of notebook, jij voert het uit op het platform en geeft alleen de (opgeschoonde) uitkomst terug. Zie [data access](data-access.md).
 5. **Log uit** of sluit de terminal als je klaar bent met cloudwerk.
 

@@ -28,7 +28,7 @@ Altijd bij de hand. Ook als printversie in het overzicht (pdf).
 | Planmodus | De agent mag alleen lezen en een plan voorstellen, nog niets veranderen |
 | Effort | Hoe grondig het model nadenkt; hoger is beter maar trager en duurder |
 | Permissies | Wat de agent zelf mag, eerst moet vragen of nooit mag ([permissies](agent/permissies-en-guardrails.md)) |
-| Hook | Automatische controle vóór een actie van de agent die hem kan tegenhouden ([hooks](agent/hooks.md)) |
+| Agent-hook | Automatische controle vóór een actie van de agent die hem kan tegenhouden ([agent-hooks](agent/hooks.md)) |
 | Sandbox | Een afgeschermde omgeving waarin de agent alleen bij het nodige kan ([sandbox](agent/sandbox.md)) |
 | Skill | Herbruikbaar instructiebestand (`SKILL.md`) voor een terugkerende taak ([skills](repo/skills.md)) |
 | MCP | Een standaard om extra tools aan je agent te koppelen ([tools en MCP](agent/tools-en-mcp.md)) |
