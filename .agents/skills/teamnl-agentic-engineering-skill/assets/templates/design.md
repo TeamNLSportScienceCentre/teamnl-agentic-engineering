@@ -12,9 +12,10 @@ regel door de bevestigde bron zodra die er is.
   blauw voor tekstaccenten en navigatie.
 - Lettertype: Hanken Grotesk (Google Fonts, Open Font License) voor alle tekst.
   Gebruik gewicht 400 voor tekst, 600 voor labels en 700/900 voor koppen.
-- Logo: [nog niet bevestigd]. Gebruik zonder bevestigd gebruiksrecht een
-  tekstmerk 'TeamNL' in Hanken Grotesk 900. Gebruik nooit de Olympische ringen
-  of Paralympische agitos.
+- Logo: [nog niet gekozen]. De TeamNL-logo's mogen worden gebruikt, in de
+  olympische én de paralympische variant; de stijl is niet exclusief olympisch.
+  Gebruik alleen officiële logobestanden uit `assets/brand/`, en maak geen logo
+  na. Zolang die er niet zijn: een tekstmerk 'TeamNL' in Hanken Grotesk 900.
 - Contrast: oranje `#FF6600` is geen tekstkleur op wit (ongeveer 2,9:1). Gebruik op
   oranje vlakken donkere tekst `#0F172A` (ongeveer 6:1). Gebruik `#DD3900` op wit
   alleen voor grote of vette tekst (ongeveer 4,5:1).

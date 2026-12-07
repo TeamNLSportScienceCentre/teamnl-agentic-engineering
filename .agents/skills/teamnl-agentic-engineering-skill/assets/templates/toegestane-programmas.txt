@@ -1,0 +1,24 @@
+# Vertrouwde programma's voor de projectmap-hook (.agents/hooks/buiten-projectmap.py).
+#
+# Een programma dat je bij naam aanroept (git, ffmpeg) geeft nooit een vraag.
+# Deze lijst is voor programma's die met een volledig pad buiten de projectmap
+# starten, zoals "C:\Program Files\Git\bin\git.exe" of /usr/bin/python3.
+# Hun argumenten blijven gecontroleerd: ffmpeg -i ~/Videos/x.mp4 geeft wel een vraag.
+#
+# Eén programmanaam per regel, zonder pad of .exe. python dekt ook python3.12.
+# Een programma toevoegen? Zet de naam hieronder. Doet een agent dat, dan vraagt
+# de hook eerst jouw akkoord.
+
+git
+python
+python3
+py
+ffmpeg
+ffprobe
+node
+npm
+npx
+pytest
+uv
+pip
+pip3

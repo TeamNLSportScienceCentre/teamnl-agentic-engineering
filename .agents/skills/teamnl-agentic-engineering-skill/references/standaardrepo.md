@@ -20,9 +20,6 @@ voeg je alleen gericht toe wat ontbreekt.
 | `CLAUDE.md` | Ingang voor Claude Code: importeert `AGENTS.md` | `CLAUDE.md` |
 | `.gitignore` | Git-uitsluitingen; geen toegangsregeling voor de agent | `gitignore.txt` |
 | `.gitattributes` | Regeleindes en binaire bestanden | `gitattributes.txt` |
-| `.pre-commit-config.yaml` | Gitleaks-controle op secrets vóór een commit | `pre-commit-config.yaml` |
-| `.claude/settings.json` | Standaard leesblokkades en de projectmap-hook voor Claude Code | `claude-settings.json` |
-| `.agents/hooks/buiten-projectmap.py` | Projectmap-hook: vraagt om toestemming bij lezen buiten de projectmap, zie [agent-inrichting.md](agent-inrichting.md#projectmap-hook-claude-code) | `buiten-projectmap.py` |
 | `.agents/skills/teamnl-agentic-engineering-skill/` | Deze skill: de centrale instructies, referenties en sjablonen | n.v.t. |
 | Ingangen per agent | Verwijzingen naar dezelfde skill, zie [agent-inrichting.md](agent-inrichting.md) | n.v.t. |
 | `docs/decisions.md` | Goedgekeurde keuzes met hun reden | `decisions.md` |
@@ -127,8 +124,8 @@ verloren gaan.
 | --- | --- |
 | `.agents/skills/teamnl-agentic-engineering-skill/` | `AGENTS.md` (behalve de regel `TeamNL-basis:`) |
 | De ingangen per agent die naar de skill verwijzen | `README.md` en de README's per map |
-| | `.gitignore`, `.gitattributes`, `.pre-commit-config.yaml`, `.claude/settings.json` en `.agents/hooks/buiten-projectmap.py` (vergelijk met de sjablonen). Bij risiconiveau hoog ook de rest van `.agents/hooks/`, `.codex/`, `.github/hooks/`, `.vibe/` en `.gitleaks.toml`; die past de gebruiker zelf aan. |
-| | `.claude/toegestane-mappen.txt`, buiten Git |
+| | `.gitignore` en `.gitattributes` (vergelijk met de sjablonen) |
+| | Veiligheidsinstellingen die het project na akkoord kreeg, zie [Veiligheidsinstellingen](#veiligheidsinstellingen-alleen-na-akkoord). Neem daarin niets vanzelf over; noem verschillen in het veiligheidsvoorstel. Bij risiconiveau hoog past de gebruiker ze zelf aan. |
 | | Plannen, `docs/decisions.md`, handoffs, `design.md`, de installatiescripts en de data-afspraken |
 | | Alle code, tests en data |
 
@@ -140,7 +137,7 @@ hoort in `AGENTS.md` of `docs/`.
 `AGENTS.md` bevat een regel als deze:
 
 ```text
-- TeamNL-basis: standaardrepo 1.3.0 (teamnl-agentic-engineering-skill 2.3.0), overgenomen op YYYY-MM-DD.
+- TeamNL-basis: standaardrepo 1.4.0 (teamnl-agentic-engineering-skill 2.4.0), overgenomen op YYYY-MM-DD.
 ```
 
 De versiegeschiedenis staat in de `CHANGELOG.md` van de skill.
@@ -159,9 +156,6 @@ Neem van het geraamte alleen de mappen die het project nodig heeft.
 | `README.md` | `README.md`, daarna invullen |
 | `gitignore.txt` | `.gitignore`, samenvoegen met een bestaande |
 | `gitattributes.txt` | `.gitattributes`, samenvoegen met een bestaande |
-| `pre-commit-config.yaml` | `.pre-commit-config.yaml` |
-| `claude-settings.json` | `.claude/settings.json`, samenvoegen met bestaande instellingen |
-| `buiten-projectmap.py` | `.agents/hooks/buiten-projectmap.py` |
 | `decisions.md` | `docs/decisions.md` |
 | `handoffs-README.md` | `docs/handoffs/README.md` |
 | `logs-README.md` | `logs/README.md` |
@@ -176,17 +170,25 @@ Kopieer daarnaast de skillmap en de ingangen per agent. Voeg een bestaand
 bestand altijd samen met het sjabloon. Overschrijf het nooit, en laat het
 verschil zien.
 
-## Uitbreiding bij risiconiveau hoog
+## Veiligheidsinstellingen: alleen na akkoord
 
-Deze bestanden staan niet in de basis. Een project krijgt ze alleen bij
-[risiconiveau](data-afspraken.md#risiconiveau) hoog. Hoe je ze inricht, staat in
-[agent-inrichting.md](agent-inrichting.md#bescherming-bij-risiconiveau-hoog).
+De basis bevat geen actieve veiligheidsinstellingen. De sjablonen hieronder
+staan klaar in `assets/templates/`. Een project krijgt ze alleen als de
+gebruiker ze kiest in het
+[veiligheidsvoorstel](data-afspraken.md#het-veiligheidsvoorstel). Hoe je ze
+inricht, staat in [agent-inrichting.md](agent-inrichting.md).
 
-| Sjabloon in `assets/templates/hoog-risico/` | Doel in het project |
-| --- | --- |
-| `bescherm-gevoelige-data.py` | `.agents/hooks/bescherm-gevoelige-data.py` |
-| `claude-settings.json` | `.claude/settings.json`, samengevoegd met bestaande instellingen |
-| `codex-hooks.json` | `.codex/hooks.json` |
-| `copilot-hooks.json` | `.github/hooks/teamnl-bescherming.json` |
-| `vibe-hooks.toml` | `.vibe/hooks.toml` |
-| `gitleaks.toml` | `.gitleaks.toml` |
+| Sjabloon in `assets/templates/` | Doel in het project | Voorstel bij |
+| --- | --- | --- |
+| `claude-settings.json`, deel `permissions` | `.claude/settings.json`, samengevoegd met bestaande instellingen | Elk profiel: leesblokkades voor Claude Code |
+| `claude-settings.json`, deel `hooks` | `.claude/settings.json`, samengevoegd met bestaande instellingen | Elk profiel: de [projectmap-hook](agent-inrichting.md#projectmap-hook-claude-code) |
+| `buiten-projectmap.py` | `.agents/hooks/buiten-projectmap.py` | Bij de projectmap-hook |
+| `toegestane-programmas.txt` | `.agents/hooks/toegestane-programmas.txt` | Bij de projectmap-hook |
+| geen | `.claude/toegestane-mappen.txt`, buiten Git | Alleen bij een afgesproken uitzondering |
+| `pre-commit-config.yaml` | `.pre-commit-config.yaml` | Elk profiel: controle op secrets vóór een commit |
+| `hoog-risico/bescherm-gevoelige-data.py` | `.agents/hooks/bescherm-gevoelige-data.py` | Hoog, zie [agent-inrichting.md](agent-inrichting.md#bescherming-bij-risiconiveau-hoog) |
+| `hoog-risico/claude-settings.json` | `.claude/settings.json`, samengevoegd met bestaande instellingen | Hoog |
+| `hoog-risico/codex-hooks.json` | `.codex/hooks.json` | Hoog |
+| `hoog-risico/copilot-hooks.json` | `.github/hooks/teamnl-bescherming.json` | Hoog |
+| `hoog-risico/vibe-hooks.toml` | `.vibe/hooks.toml` | Hoog |
+| `hoog-risico/gitleaks.toml` | `.gitleaks.toml` | Hoog |

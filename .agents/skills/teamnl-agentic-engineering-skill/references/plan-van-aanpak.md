@@ -31,9 +31,10 @@ kunnen vullen.
   waar het werk staat.
 - **Data-afspraken.** Die staan er altijd, ook als het alleen 'geen gevoelige
   data, alleen fictieve voorbeelden' is. Noem altijd het
-  [risiconiveau](data-afspraken.md#risiconiveau), met de reden. Zet de verplichte
-  maatregelen van dat niveau in de bouwstappen. Presenteer een open data- of
-  toegangsrisico nooit als opgelost.
+  [veiligheidsprofiel](data-afspraken.md#veiligheidsprofiel), met de reden.
+  Zet geen veiligheidsinstellingen in de bouwstappen, tenzij de gebruiker daar
+  zelf om vroeg. Vermeld dat het voorstel voor veiligheidsinstellingen apart
+  volgt. Presenteer een open data- of toegangsrisico nooit als opgelost.
 - **Wat er niet in hoort.** Geen echte secrets, persoonsgegevens of gevoelige
   voorbeelddata. Geen administratieve persoonsgegevens die het plan niet nodig
   heeft.
@@ -63,10 +64,10 @@ volledige boomstructuur, het volledige `AGENTS.md`-blok en een
 ## Bronnen en data-afspraken
 - **Beschikbaar:** [documentatie, voorbeelden en toegang, met status].
 - **Toestemming:** [data-eigenaar of bevoegde rol]: [omvang, of nog te regelen].
-- **Risiconiveau:** [laag/gevoelig/hoog] (voorstel), omdat [reden].
-- **Agent mag lezen:** [paden of soorten informatie]. Niet: `.env`, `data/private/`, [overige].
+- **Veiligheidsprofiel:** [laag/gevoelig/hoog] (inschatting), omdat [reden]. Nog niets ingesteld: het voorstel voor veiligheidsinstellingen volgt apart, aan het eind of eerder als er echte data komt.
+- **Agent mag lezen:** [afgesproken paden of soorten informatie]. Niet: [afgesproken uitsluitingen].
 - **Verwerking en uitvoer:** [wie draait de code; wat mag terug naar de agent].
-- **Testdata:** fictief in `data/example/` zolang toestemming of bescherming niet rond is.
+- **Testdata:** fictief in `data/example/`, zolang de toestemming niet rond is of het veiligheidsvoorstel nog niet is gedaan.
 
 ## Eigen bestanden
 | Bestand | Wat het is | Rol | Plek |
@@ -81,7 +82,7 @@ volledige boomstructuur, het volledige `AGENTS.md`-blok en een
 - **Stijl:** [TeamNL-stijl via design.md | niet van toepassing: geen interface].
 
 ## Bouwstappen
-- [ ] 1. Inrichting: data-afspraken in AGENTS.md, toegangsregels en maatregelen van het risiconiveau instellen en testen, eigen bestanden ordenen, README, .gitignore en mappen.
+- [ ] 1. Inrichting: data-afspraken in AGENTS.md, eigen bestanden ordenen, README, .gitignore en mappen.
 - [ ] 2. Omgeving en installatieroute.
 - [ ] 3. [stap fase 1]
 - [ ] 4. [stap fase 1]
@@ -121,12 +122,11 @@ Pas de lengte aan de casus aan. Schrijf bij een sectie die niet relevant is kort
 5. **Bronnen en afhankelijkheden.** Beschikbaar materiaal, de status van
    toegang, waar documentatie staat of moet worden opgezocht, en wat de agent
    mag bekijken.
-6. **Gegevensbescherming.** Het risiconiveau met de reden en de verplichte
-   maatregelen van dat niveau. Het ingevulde blok uit
-   [data-afspraken.md](data-afspraken.md), met per risico de maatregel en wie
-   een open beslissing neemt. Voeg de technische toegangsregels per agent toe
-   volgens [agent-inrichting.md](agent-inrichting.md). Een configuratievoorbeeld
-   is pas ingericht als de werking is getest.
+6. **Gegevensbescherming.** Het veiligheidsprofiel met de reden. Het ingevulde
+   blok uit [data-afspraken.md](data-afspraken.md), met per risico wie een open
+   beslissing neemt. Noem ter informatie welke veiligheidsinstellingen je later
+   zult voorstellen. Vermeld dat ze niet onder de goedkeuring van dit plan
+   vallen.
 7. **Eigen bestanden en bestaande code.**
    - Eigen bestanden in de map: per bestand wat het is, de rol (startmateriaal,
      referentie of data) en de voorgestelde plek, in een tabel zoals in het
@@ -200,7 +200,8 @@ risico's en Git-werkwijze verder uit.
 | [AGENTS.md] | [ontbreekt] | [aanmaken met data-afspraken] | [agent kent de afspraken] |
 
 ## Data-afspraken
-- **Risiconiveau:** [laag/gevoelig/hoog] (voorstel), omdat [reden]. [Maatregelen die nog ontbreken.]
+- **Veiligheidsprofiel:** [laag/gevoelig/hoog] (inschatting), omdat [reden].
+- **Al actief:** [bestaande veiligheidsinstellingen, of geen]. Die blijven staan. Het voorstel voor veiligheidsinstellingen volgt apart, na de bouwstappen.
 - [Bestaande afspraken die gelden, en wat er verandert of nog ontbreekt.]
 
 ## Behoud en controle
@@ -208,7 +209,7 @@ risico's en Git-werkwijze verder uit.
 - **Controle van het bestaande gedrag:** [test of handmatige check], vóór en na de update.
 
 ## Bouwstappen
-- [ ] 1. [bijv. Gitleaks-scan van de geschiedenis]
+- [ ] 1. [bijv. test op het bestaande gedrag]
 - [ ] 2. [...]
 - [ ] n. Controle van het bestaande gedrag.
 
@@ -247,7 +248,7 @@ de alternatieven en de Git-werkwijze verder uit.
 - **Alternatieven en aannames:** [bij Uitgebreid of in de suggestiemodus]
 - **Bestaande afspraken die gelden:** [data, stijl, structuur, met een verwijzing].
 - **Nieuwe bronnen of data-afspraken:** [geen | beschrijving en wat eerst geregeld moet worden].
-- **Risiconiveau:** [ongewijzigd: niveau | verhoogd naar niveau, omdat reden; de extra maatregelen staan in de eerste bouwstappen].
+- **Veiligheidsprofiel:** [ongewijzigd: niveau | verhoogd naar niveau, omdat reden; vóór het werk met die data volgt een apart veiligheidsvoorstel].
 
 ## Bouwstappen
 - [ ] 1. [...]

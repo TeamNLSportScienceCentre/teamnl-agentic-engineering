@@ -146,8 +146,10 @@ Gebruik de skill in de map van je eigen project, niet in deze cursusrepo.
 
 ### Wat de skill doet
 
-De skill kijkt eerst wat er in je map staat, zonder data of `.env` te openen, en
-vat dat in een paar zinnen samen. Daarna kies je in één beurt:
+De skill controleert eerst of er een nieuwere versie van de skill is. Is die er,
+dan vraagt hij of je die eerst wilt installeren. Daarna kijkt hij wat er in je
+map staat, zonder data of `.env` te openen, en vat dat in een paar zinnen
+samen. Dan kies je in één beurt:
 
 - **de route:** Nieuw project (een lege map of een paar eerste bestanden),
   Bestaande repo op orde brengen (een werkend project) of Nieuwe feature (een
@@ -163,6 +165,11 @@ een `plan-van-aanpak.md`, dat ook in het gesprek staat. Bestudeer het plan, vraa
 bij voorkeur een second opinion en geef daarna expliciet opdracht om het uit te
 voeren. Pas dan richt de skill je project in volgens de TeamNL-afspraken en
 bouwt hij in kleine stappen, met controlemomenten waarop jij meekijkt.
+
+De skill stelt zelf geen veiligheidsinstellingen in, zoals leesblokkades,
+agent-hooks of een controle op secrets vóór een commit. Aan het eind, of eerder
+als er echte data in je project komt, doet hij daarvoor een apart voorstel. Jij
+kiest wat er wordt ingesteld: alles, een deel of niets.
 
 Bekijk de [skillinstructies](.agents/skills/teamnl-agentic-engineering-skill/teamnl-agentic-engineering-skill.md)
 en de [versiegeschiedenis](.agents/skills/teamnl-agentic-engineering-skill/CHANGELOG.md).

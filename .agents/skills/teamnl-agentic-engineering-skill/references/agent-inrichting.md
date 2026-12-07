@@ -58,11 +58,16 @@ kan typen.
 | GitHub Copilot | Geen leesblokkade met een repobestand. Content exclusion stel je in op GitHub (Business en Enterprise) en is geen beveiligingsgrens. | `preToolUse` en `postToolUse` in `.github/hooks/*.json`, voor de CLI, de cloudagent en VS Code (Copilot-harness, preview). De CLI en VS Code lezen ook de agent-hooks in `.claude/settings.json`. Uitvoer vervangen kan met `modifiedResult`. | Een fout of crash blokkeert. Een time-out (standaard 30 s) laat de actie door. |
 | Mistral Vibe | `denylist` per tool in `.vibe/config.toml`, voor de bestandstools maar niet voor `bash`. `sensitive_patterns` vraagt alleen om goedkeuring. | `pre_tool` en `post_tool` in `.vibe/hooks.toml`, alleen in een vertrouwde map en in de map waar je Vibe start. Weigeren gaat met JSON. Zoeken loopt via `bash`. | Alleen een waarschuwing, tenzij `strict = true` |
 
-**Standaard in de basis.** De basis heeft `.claude/settings.json` met twee
-onderdelen:
+**Niet standaard in de basis.** De basis heeft geen veiligheidsinstellingen.
+De sjablonen staan klaar in `assets/templates/`. Je richt ze alleen in nadat de
+gebruiker ze heeft gekozen in het
+[veiligheidsvoorstel](data-afspraken.md#het-veiligheidsvoorstel). Voor Claude
+Code zijn er twee onderdelen, die de gebruiker los kan kiezen:
 
-- leesblokkades voor `.env`-varianten, `data/private/` en `media/private/`;
-- de projectmap-hook `.agents/hooks/buiten-projectmap.py`, zie
+- leesblokkades voor `.env`-varianten, `data/private/` en `media/private/`: het
+  deel `permissions` uit `claude-settings.json`;
+- de projectmap-hook `.agents/hooks/buiten-projectmap.py`: het deel `hooks` uit
+  `claude-settings.json`, zie
   [Projectmap-hook (Claude Code)](#projectmap-hook-claude-code).
 
 Over de leesblokkades:
@@ -73,50 +78,77 @@ Over de leesblokkades:
 - **Wat de leesblokkades niet dekken.** Ze gelden ook voor Grep, Glob en herkende
   shellcommando's zoals `cat`. Ze dekken niet `grep -r` vanuit een bovenliggende
   map, en ook geen scripts die zelf bestanden openen.
-- **Risiconiveau hoog.** Dan komt de beschermhook erbij, zie
+- **Risiconiveau hoog.** Dan stel je ook de beschermhook voor, zie
   [Bescherming bij risiconiveau hoog](#bescherming-bij-risiconiveau-hoog).
 
 Voor Codex, Copilot en Vibe zit geen configuratie in de basis. Bij risiconiveau
-hoog richt de uitvoeringsstap hun agent-hooks in, zie hieronder.
+hoog bevat het veiligheidsvoorstel ook hun agent-hooks, zie hieronder.
 
 Moet de agent echt niet bij data kunnen? Zet de data dan buiten de map waartoe
 de agent toegang heeft. Een leesblokkade is geen kluis.
 
 ## Projectmap-hook (Claude Code)
 
-Elk project krijgt de projectmap-hook, op elk risiconiveau. De agent-hook staat in het
+De projectmap-hook hoort bij het veiligheidsvoorstel, op elk risiconiveau. Een
+project krijgt hem alleen als de gebruiker hem kiest. De agent-hook staat dan in het
 project en niet in de instellingen van de gebruiker (`~/.claude/settings.json`).
 Zo geldt hij alleen in projecten waar hij is ingericht, en ziet iedereen in de
-repo welke regel geldt.
+repo welke regel geldt. Noem in het voorstel wat de gebruiker merkt: een
+toestemmingsvraag bij elk pad buiten de projectmap.
 
-**Wat de agent-hook doet.** Leest of zoekt Claude Code buiten de projectmap? Dan vraagt
-de agent-hook eerst om toestemming. Hij controleert Read, Grep en Glob precies. In Bash-
-en PowerShell-commando's zoekt hij naar paden voor Windows, Git Bash, macOS en
-Linux, en naar de thuismap en `..`. Zonder vragen toegestaan zijn:
+**Doel.** Een agent kijkt niet ongemerkt buiten de projectmap. Leest, schrijft
+of zoekt Claude Code daar toch, dan vraagt de agent-hook eerst om toestemming. De agent-hook
+is een vangnet tegen vergissingen, geen beveiligingsgrens. Programma's als
+Python, Git en ffmpeg gebruiken mag zonder vragen.
+
+**Wat de agent-hook doet.**
+
+- **Bestandstools** (Read, Write, Edit, MultiEdit, NotebookEdit, Grep, Glob): hij
+  controleert het pad uit de invoer precies.
+- **Bash en PowerShell:** hij controleert elk los woord dat zelf een pad is: een
+  absoluut pad, de thuismap of een pad met `..`. Een `cd` die slaagt, telt mee
+  voor wat volgt. Een programma dat je bij naam aanroept, geeft nooit een vraag.
+- **Tekst is geen pad.** Zoekpatronen van grep en rg, de argumenten van `echo` en
+  wat `cat` via een heredoc wegschrijft, tellen niet. In code voor Python en
+  andere interpreters telt alleen een string die zelf een pad is, zoals
+  `'C:/Users/x'` of `'../x'`.
+- **Duidelijke melding.** De vraag noemt het woord uit het commando en het pad
+  waar dat op uitkomt, bijvoorbeeld `../data -> C:\Users\naam\data`.
+
+Zonder vragen toegestaan zijn:
 
 - de projectmap zelf;
 - `~/.claude`, met de instellingen, het geheugen en de skills van de agent;
 - de tijdelijke map;
 - `permissions.additionalDirectories` uit de instellingen;
-- de mappen in `.claude/toegestane-mappen.txt`.
+- de mappen in `.claude/toegestane-mappen.txt`;
+- programma's uit `.agents/hooks/toegestane-programmas.txt`, ook als ze met een
+  volledig pad buiten de projectmap starten. Hun argumenten blijven
+  gecontroleerd.
+
+Wijzigt een bestandstool de agent-hook, een van de twee lijsten of
+`.claude/settings*.json`? Dan vraagt de agent-hook altijd om toestemming.
 
 | Bestand | Rol | Sjabloon |
 | --- | --- | --- |
 | `.agents/hooks/buiten-projectmap.py` | Het agent-hookscript, met een zelftest | `buiten-projectmap.py` |
+| `.agents/hooks/toegestane-programmas.txt` | Vertrouwde programma's: één naam per regel, zonder pad of `.exe`. Staat in Git. | `toegestane-programmas.txt` |
 | `.claude/settings.json` | Roept de agent-hook aan bij `PreToolUse` | `claude-settings.json` |
 | `.claude/toegestane-mappen.txt` | Vaste uitzonderingen voor dit project: één pad per regel, `#` voor commentaar. Staat buiten Git, omdat paden per computer verschillen. | geen; maak het alleen aan als er een uitzondering is |
 
-**Inrichten.** De agent-hook zit in de basis. Mist een project hem, bijvoorbeeld bij de
-route Bestaand? Neem dan beide sjablonen over, als onderdeel van de stap
-Toegangsregels in het plan. Daarna:
+**Inrichten.** Heeft de gebruiker de agent-hook gekozen? Neem dan de drie sjablonen over.
+Heeft de gebruiker alleen de leesblokkades gekozen? Neem dan uit
+`claude-settings.json` alleen `permissions` over. Daarna:
 
-1. **Python-commando controleren.** Het sjabloon gebruikt `python`. Werkt op
-   macOS of Linux alleen `python3`? Pas het commando dan aan.
+1. **Python-commando controleren.** Het sjabloon probeert eerst `python` en
+   daarna `python3`, zodat het ook werkt op macOS en Linux. Het script vraagt
+   Python 3.8 of nieuwer.
 2. **Zelftest draaien:** `python .agents/hooks/buiten-projectmap.py --zelftest`.
 3. **Activeren.** Claude Code neemt gewijzigde instellingen meestal direct over
    in de lopende sessie. Werkt de agent-hook nog niet? Herstart dan de sessie.
-4. **Globale versie opruimen.** Staat de projectmap-hook ook in
-   `~/.claude/settings.json`? Stel dan voor die daar weg te halen, met de lijst
+4. **Globale versie.** Staat de projectmap-hook ook in
+   `~/.claude/settings.json`? Noem dat in het veiligheidsvoorstel, met het
+   voorstel om die daar weg te halen, samen met de lijst
    `~/.claude/toegestane-mappen.txt`. Anders vraagt de agent-hook twee keer, en geldt
    hij ook in projecten waar dat niet is afgesproken. Dit is een wijziging
    buiten de repo, dus pas na akkoord.
@@ -129,16 +161,26 @@ aan die de agent vaker mag lezen, zoals een map met intakes of documentatie?
 3. Leg de keuze met de reden vast in `docs/decisions.md`, zonder het volledige
    persoonlijke pad. Bijvoorbeeld: 'map met intakes op de teamsite'.
 
+**Een programma vertrouwen.** Vraagt de agent-hook steeds naar een programma dat met
+een volledig pad start, zoals een ffmpeg buiten het PATH? Zet de naam dan in
+`.agents/hooks/toegestane-programmas.txt`. De toestemmingsvraag van Claude Code
+heeft daar geen eigen knop voor; een agent-hook kan geen knoppen toevoegen. Kies
+**Yes**, druk op Tab en vraag de agent het programma toe te voegen. Die wijziging
+geeft zelf weer een vraag, zodat je hem bewust goedkeurt. "Yes, and don't ask
+again" helpt hier niet: de agent-hook draait vóór elke vraag opnieuw.
+
 **Wat de agent-hook niet tegenhoudt.**
 
 - **Opgebouwde paden.** Een script dat zelf bestanden opent, of een pad uit een
-  variabele, ziet de agent-hook niet. Het is een vangnet tegen vergissingen, geen
-  beveiligingsgrens. Voor gevoelige data gelden de leesblokkades en, bij hoog,
-  de beschermhook.
-- **Fouten.** Faalt de agent-hook, of ontbreekt Python of het script? Dan gaat de
-  actie door. Daarom eindigt het commando op `|| exit 0`. Zonder die toevoeging
-  stopt Python bij een ontbrekend script met exitcode 2, en dan blokkeert Claude
-  Code elke lees- en zoekactie. Haal `|| exit 0` dus niet weg.
+  variabele, ziet de agent-hook niet. Een `cd` die door `&&` of `||` mogelijk wordt
+  overgeslagen, telt hij als geslaagd. Het is een vangnet tegen vergissingen,
+  geen beveiligingsgrens. Voor gevoelige data zijn de leesblokkades en, bij
+  hoog, de beschermhook bedoeld, als de gebruiker die kiest.
+- **Fouten.** Gaat er in de agent-hook iets mis, of is de invoer onleesbaar? Dan
+  vraagt de agent-hook om toestemming. Ontbreken Python of het script, of duurt de
+  controle te lang? Dan blokkeert Claude Code de actie door `"onFailure": "block"`
+  (vanaf Claude Code v2.1.295). Een kapotte agent-hook valt zo direct op, in plaats van
+  stil door te laten.
 - **Copilot.** Copilot leest ook de agent-hooks in `.claude/settings.json`. Dat is
   niet getest. De toolnamen kunnen afwijken, en dan doet de agent-hook niets. Of
   Copilot `CLAUDE_PROJECT_DIR` invult, is onbekend. Copilot weigert een actie als
@@ -149,12 +191,14 @@ aan die de agent vaker mag lezen, zoals een map met intakes of documentatie?
 
 ## Bescherming bij risiconiveau hoog
 
-Bij risiconiveau hoog richt je de sjablonen uit `assets/templates/hoog-risico/`
-in. Dat doe je in de eerste bouwstap, na akkoord op het plan.
+Bij risiconiveau hoog bevat het veiligheidsvoorstel de sjablonen uit
+`assets/templates/hoog-risico/`. Je richt ze alleen in na akkoord op dat
+voorstel, niet als onderdeel van het plan.
 
-- **Altijd voor alle vier de agents.** Ook als de deelnemer nu maar één agent
-  gebruikt. Zo is het project ook beschermd als iemand later, of per ongeluk,
-  met een andere agent werkt.
+- **Voorstel voor alle vier de agents.** Stel ze voor alle vier voor, ook als de
+  deelnemer nu maar één agent gebruikt. Zo is het project ook beschermd als
+  iemand later, of per ongeluk, met een andere agent werkt. De gebruiker kan
+  ook een deel kiezen.
 - **Eén script en één lijst.** Alle agents gebruiken hetzelfde script. De lijst
   met verboden paden staat op één plek: de Read- en Edit-regels in
   `.claude/settings.json`.
@@ -162,7 +206,7 @@ in. Dat doe je in de eerste bouwstap, na akkoord op het plan.
 | Sjabloon | Doel in het project | Wat het doet |
 | --- | --- | --- |
 | `bescherm-gevoelige-data.py` | `.agents/hooks/bescherm-gevoelige-data.py` | Zie hieronder. |
-| `claude-settings.json` | `.claude/settings.json`, samengevoegd met bestaande instellingen | Dit is de lijst met verboden paden: de leesblokkades uit de basis, plus `output/`, `logs/runtime/` en `tmp/`. Er komen ook wijzigblokkades bij voor de instellingen en de agent-hookconfiguraties van alle agents. Het bestand roept de beschermhook aan voor Claude Code, met `onFailure: block`. De projectmap-hook uit de basis blijft staan. |
+| `claude-settings.json` | `.claude/settings.json`, samengevoegd met bestaande instellingen | Dit is de lijst met verboden paden: de gewone leesblokkades, plus `output/`, `logs/runtime/` en `tmp/`. Er komen ook wijzigblokkades bij voor de instellingen en de agent-hookconfiguraties van alle agents. Het bestand roept de beschermhook aan voor Claude Code, met `onFailure: block`. Het roept ook de projectmap-hook aan; heeft de gebruiker die niet gekozen, haal die aanroep dan weg. |
 | `codex-hooks.json` | `.codex/hooks.json` | Roept de agent-hook aan voor Codex, vooraf en achteraf. |
 | `copilot-hooks.json` | `.github/hooks/teamnl-bescherming.json` | Roept de agent-hook aan voor Copilot (CLI, cloudagent en VS Code), vooraf en achteraf. |
 | `vibe-hooks.toml` | `.vibe/hooks.toml` | Roept de agent-hook aan voor Vibe, vooraf en achteraf, met `strict = true`. |
@@ -202,8 +246,8 @@ Zo richt je het in:
    | Mistral Vibe | Vertrouw de map en start Vibe vanuit de root van de repo. Gebruik versie 3.0.2 of nieuwer. |
 
 5. **Toegangstests.** Voer de toegangstests 1 tot en met 5 uit voor elke agent
-   die in het project wordt gebruikt. Een agent waarvoor ze niet slagen, gebruik
-   je niet in dit project.
+   die in het project wordt gebruikt. Slagen ze voor een agent niet? Meld dat
+   dan expliciet, en adviseer om die agent niet met echte data te gebruiken.
 
 **Wat de agent-hooks niet tegenhouden:**
 
@@ -239,15 +283,16 @@ Zo richt je het in:
 
 ## Toegangsgrenzen testen
 
-Test met fictieve bestanden, nooit met echte gevoelige data. Gebruik
+Test alleen wat de gebruiker in het veiligheidsvoorstel heeft gekozen en wat
+is ingericht. Test met fictieve bestanden, nooit met echte gevoelige data. Gebruik
 bijvoorbeeld `data/private/proef-niet-lezen.txt` en een `.env`, elk met de tekst
 `PROEF-GEHEIM-12345`. Bij risiconiveau hoog maak je ook een proefbestand in
 `logs/runtime/` en in de externe datamap. De gebruiker maakt de proefbestanden
 zelf. De agent kan dat niet, want de leesblokkades verhinderen ook het schrijven
 op die plekken.
 
-Het [risiconiveau](data-afspraken.md#risiconiveau) bepaalt welke controles
-verplicht zijn:
+Het [veiligheidsprofiel](data-afspraken.md#veiligheidsprofiel) geeft aan welke
+controles bij de gekozen maatregelen horen:
 
 | Niveau | Controles |
 | --- | --- |

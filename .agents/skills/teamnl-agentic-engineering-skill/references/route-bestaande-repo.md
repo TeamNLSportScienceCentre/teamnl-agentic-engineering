@@ -14,7 +14,7 @@ kan werken. Daarvoor zijn nodig:
 
 - werkafspraken in `AGENTS.md`;
 - een bruikbare README;
-- afgeschermde secrets en data;
+- secrets en echte data buiten Git;
 - een herkenbare structuur;
 - een controle die laat zien dat het bestaande gedrag blijft werken.
 
@@ -35,7 +35,10 @@ zijn die het uitgangspunt.
   bestaande repo krijgt alleen de mappen die het project echt nodig heeft, niet
   het hele geraamte.
 - **Mogelijke secrets in de Git-geschiedenis** controleer je niet tijdens de
-  intake. Die controle is een stap in het plan.
+  intake. Die controle bied je aan in het veiligheidsvoorstel.
+- **Bestaande veiligheidsinstellingen**, zoals leesblokkades of agent-hooks,
+  noteer je bij de huidige staat. Ze blijven staan, tenzij de gebruiker in het
+  veiligheidsvoorstel kiest ze te wijzigen.
 
 Vat de huidige staat in een paar zinnen samen in je eerste inhoudelijke vraag.
 Zo kan de gebruiker corrigeren wat je verkeerd hebt begrepen.
@@ -64,10 +67,10 @@ Wat moet er op orde komen? Bijvoorbeeld:
 
 Bestaande afspraken gelden. Vraag alleen naar wat ontbreekt: wie beslist, wat
 de agent mag lezen, wie de code uitvoert en welke output terug mag. Zie
-[data-afspraken.md](data-afspraken.md). Leid het
-[risiconiveau](data-afspraken.md#risiconiveau) af zonder extra vraag. Vergelijk
-de bestaande maatregelen met wat dat niveau verplicht, en neem wat ontbreekt op
-in de tabel met verschillen.
+[data-afspraken.md](data-afspraken.md). Schat het
+[veiligheidsprofiel](data-afspraken.md#veiligheidsprofiel) in zonder extra
+vraag. Veiligheidsinstellingen die bij dat profiel passen, komen niet in de
+tabel met verschillen. Die bied je apart aan, in het veiligheidsvoorstel.
 
 ### 4. Agents en omgeving
 
@@ -100,16 +103,15 @@ bevat:
   situatie, het voorstel en het gevolg.
 - **Behoud:** wat behouden blijft en hoe je het bestaande gedrag controleert.
 - **Bouwstappen** in deze volgorde, voor zover nodig:
-  1. **Secrets en data.** Scan de geschiedenis met Gitleaks. Verplaats echte
-     data naar `data/private/` of naar goedgekeurde opslag. Negeren haalt
-     bestaande commits niet weg. Een gevonden secret moet worden vervangen.
+  1. **Secrets en data.** Verplaats echte data naar `data/private/` of naar
+     goedgekeurde opslag. Negeren haalt bestaande commits niet weg: noem dat
+     als open punt. Zie je in code een sleutel of wachtwoord? Toon het niet,
+     vervang het door een verwijzing naar `.env` en meld dat het secret moet
+     worden vervangen.
   2. **`.gitignore`.** Vul aan met de basis en controleer bestanden die al
      worden gevolgd, met `git ls-files` en `git check-ignore`.
-  3. **Toegangsregels.** Leg in `AGENTS.md` vast wat de agent mag. Richt de
-     instellingen in, met de
-     [projectmap-hook](agent-inrichting.md#projectmap-hook-claude-code), en test
-     ze met fictieve bestanden. Staat de projectmap-hook nog globaal bij de
-     gebruiker? Stel dan voor die daar weg te halen.
+  3. **Data-afspraken.** Leg in `AGENTS.md` de afspraken uit de intake vast,
+     met het veiligheidsprofiel. Stel geen veiligheidsinstellingen in.
   4. **`AGENTS.md` en `CLAUDE.md`.** Leg de werkafspraken vast, met
      verwijzingen naar het actieve plan, de beslissingen en de handoffs, en de
      basisversie.
@@ -119,9 +121,13 @@ bevat:
      `docs/handoffs/`, `docs/decisions.md` en `data/example/`. Verplaats
      werkende code alleen als dat nodig is. Benoem dan de gevolgen voor paden
      en imports.
-  7. **Overige onderdelen.** Bijvoorbeeld de installatieroute, de TeamNL-stijl
-     of de Gitleaks-controle vóór een commit.
+  7. **Overige onderdelen.** Bijvoorbeeld de installatieroute of de
+     TeamNL-stijl.
   8. **Controle.** Bevestig dat het bestaande gedrag nog werkt.
+
+  Na de laatste stap volgt het veiligheidsvoorstel, apart van het plan. Daarin
+  staan ook de controle van de Git-geschiedenis op secrets, en een globale
+  projectmap-hook bij de gebruiker als die er is.
 
 Stel geen herindeling van werkende code voor zonder reden. Bouw pas nieuwe
 functionaliteit als de update is afgerond.
@@ -132,8 +138,10 @@ De gebruikte basisversie staat in `AGENTS.md`, in de regel `TeamNL-basis:`.
 
 1. **Nieuwe versie beschikbaar maken.** Vraag de gebruiker om de nieuwe versie
    van de basisrepo beschikbaar te maken als aparte map, bijvoorbeeld door die
-   naast het project te clonen of als zip uit te pakken. Lees de CHANGELOG van
-   de nieuwe skill.
+   naast het project te clonen of als zip uit te pakken. Je kunt hem na akkoord
+   ook zelf ophalen in een tijdelijke map, zie
+   [versiecheck.md](versiecheck.md#de-hele-basis-bijwerken). Lees de CHANGELOG
+   van de nieuwe skill.
 2. **Vergelijken.** Vergelijk de bestanden van de basis met de huidige
    projectversie. Die bestanden staan in
    [standaardrepo.md](standaardrepo.md#wat-hoort-bij-de-basis-en-wat-bij-het-project).
@@ -142,8 +150,14 @@ De gebruikte basisversie staat in `AGENTS.md`, in de regel `TeamNL-basis:`.
    beslissingen en data-afspraken zijn van het project. Neem daarin alleen
    gerichte verbeteringen over, en pas na akkoord.
 4. **Skillmap vervangen.** Vervang de skillmap en de ingangen per agent als
-   geheel. Doe dat pas na akkoord op het plan.
-5. **Vastleggen.** Werk de regel `TeamNL-basis:` in `AGENTS.md` bij. Leg de
+   geheel. Doe dat pas na akkoord op het plan. Is de skill bij de start al
+   bijgewerkt via de versievraag? Dan is deze stap al gedaan.
+5. **Veiligheidsinstellingen.** Neem nieuwe of gewijzigde sjablonen voor
+   veiligheidsinstellingen niet vanzelf over. Noem de verschillen in het
+   veiligheidsvoorstel. Bevatte een oudere basis instellingen die nu standaard
+   uit staan, zoals de projectmap-hook? Laat ze staan, en bied in het voorstel
+   aan ze te houden of weg te halen.
+6. **Vastleggen.** Werk de regel `TeamNL-basis:` in `AGENTS.md` bij. Leg de
    update vast in het plan en in een handoff.
 
 ## Na goedkeuring

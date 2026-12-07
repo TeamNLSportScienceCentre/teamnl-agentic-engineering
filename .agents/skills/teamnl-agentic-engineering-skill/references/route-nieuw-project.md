@@ -114,10 +114,12 @@ Gebruik daarvoor [data-afspraken.md](data-afspraken.md). Is de toestemming
 onbekend? Plan dan met fictieve data. Een onbekende toestemming of gevoeligheid
 blijft een voorwaarde vóór gebruik.
 
-Leid uit het antwoord het [risiconiveau](data-afspraken.md#risiconiveau) af:
-laag, gevoelig of hoog. Dat kost geen extra vraag. Zet het niveau met de reden
-in het plan, als voorstel, en neem de verplichte maatregelen op in de eerste
-bouwstap. Twijfel je? Kies dan het hogere niveau.
+Schat uit het antwoord het
+[veiligheidsprofiel](data-afspraken.md#veiligheidsprofiel) in: laag, gevoelig
+of hoog. Dat kost geen extra vraag. Zet het profiel met de reden in het plan,
+als inschatting. Neem geen veiligheidsinstellingen op in de bouwstappen: die
+stel je apart voor, zie sectie 8 van de centrale instructies. Twijfel je? Kies
+dan het hogere niveau.
 
 ### 5. Bestaande code en hergebruik
 
@@ -193,26 +195,22 @@ Logs bevatten nooit secrets of persoonsgegevens.
   TeamNL-stijl op, volgens [teamnl-stijl.md](teamnl-stijl.md). Zonder interface
   schrijf je 'niet van toepassing'.
 - **Agents.** Noteer met welke agents de deelnemer werkt. Daaruit volgen de
-  ingangen en instellingen bij de inrichting, zie
-  [agent-inrichting.md](agent-inrichting.md). Vraag daar niet apart naar. Is het
-  onbekend? Neem het op als open punt.
+  ingangen bij de inrichting, en de agents die het veiligheidsvoorstel later
+  dekt, zie [agent-inrichting.md](agent-inrichting.md). Vraag daar niet apart
+  naar. Is het onbekend? Neem het op als open punt.
 
 ## Na goedkeuring: inrichten en fase 1 bouwen
 
 Volg [uitvoeren.md](uitvoeren.md). Doorloop de inrichting in deze volgorde, als
 eerste bouwstappen van het plan:
 
-1. **Data-afspraken.** Vul het blok Data access in `AGENTS.md` in, met het
-   risiconiveau. Richt de toegangsregels en de maatregelen van dat niveau in voor
-   de agents die de deelnemer gebruikt. Test ze met fictieve bestanden, met de
-   toegangstests die bij het niveau horen. Controleer ook de
-   [projectmap-hook](agent-inrichting.md#projectmap-hook-claude-code): draai de
-   zelftest en zet de mappen buiten de repo die de deelnemer in thema 3 heeft
-   aangewezen, na akkoord, in `.claude/toegestane-mappen.txt`.
+1. **Data-afspraken.** Vul het blok Data access in `AGENTS.md` in met de
+   afspraken uit de intake en het veiligheidsprofiel, volgens
+   [data-afspraken.md](data-afspraken.md#blok-voor-agentsmd). Stel geen
+   leesblokkades, agent-hooks of andere veiligheidsinstellingen in.
 2. **Eigen bestanden ordenen.** Alleen als het plan eigen bestanden noemt.
-   - **Data.** Vraag de gebruiker om databestanden zelf naar de plek uit het
-     plan te verplaatsen, en wacht tot dat klaar is. De toegangsregels blokkeren
-     die plek ook voor de agent.
+   - **Data.** Verplaats databestanden naar de plek uit het plan, zonder ze te
+     openen. Wil de gebruiker dat zelf doen? Wacht dan tot dat klaar is.
    - **Startmateriaal en referentie.** Verplaats die zelf naar de plek uit het
      plan. Staat de map in Git? Gebruik dan `git mv`, zodat de geschiedenis
      meegaat. Zonder Git legt de tabel in het plan vast wat waarheen ging. Pas
@@ -247,3 +245,7 @@ eerste bouwstappen van het plan:
 Bouw daarna fase 1 in de stappen uit het plan. Plaats bij de bouw ook de
 coderegel uit het [watermerkje](plan-van-aanpak.md#watermerkje), tenzij de
 deelnemer dat niet wil.
+
+Rond af volgens [uitvoeren.md](uitvoeren.md#afronden), met het
+veiligheidsvoorstel. Komt er eerder echte data in het project? Dan doe je het
+voorstel op dat moment.

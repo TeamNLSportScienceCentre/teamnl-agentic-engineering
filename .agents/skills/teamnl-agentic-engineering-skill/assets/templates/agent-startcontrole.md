@@ -26,31 +26,17 @@ werking alleen uit de documentatie volgt.
 | GitHub Copilot | | niet getest | niet getest | niet getest | | |
 | Mistral Vibe | | niet getest | niet getest | niet getest | | |
 
-## Toegangsgrenzen
+## Veiligheidsinstellingen
 
-Test met fictieve proefbestanden, volgens de procedure in `agent-inrichting.md`.
-Welke tests verplicht zijn, hangt af van het risiconiveau in `AGENTS.md`.
+Nog geen. De skill stelt veiligheidsinstellingen alleen in na een apart voorstel
+en jouw expliciete akkoord. Kies je er een, zoals leesblokkades, de
+projectmap-hook of de controle op secrets vóór een commit? Dan komt hier per
+agent wat is ingesteld en hoe het is getest. De tests staan in `agent-inrichting.md`,
+onder Toegangsgrenzen testen.
 
-| Agent en versie | Inrichting (bestand) | 1. Direct lezen geblokkeerd | 2. Via opdracht geblokkeerd | 3. Alleen samenvatting terug | 4. Geen lek via uitvoer, logs of bestanden | 5. Agent-hook ontbreekt of faalt | Datum |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Code | `.claude/settings.json` | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
-| Codex | `.codex/hooks.json` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
-| GitHub Copilot | `.github/hooks/` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
-| Mistral Vibe | `.vibe/hooks.toml` (bij risiconiveau hoog) | niet getest | niet getest | niet getest | niet getest | n.v.t. (geen agent-hook) | |
+| Maatregel | Agent en versie | Bestand | Getest | Uitkomst en beperkingen | Datum |
+| --- | --- | --- | --- | --- | --- |
+| Nog geen | | | | | |
 
 Een route die niet wordt geblokkeerd, is een beperking. Noteer die hier en in
 `AGENTS.md`. Maak echte data dan niet toch toegankelijk.
-
-## Projectmap-hook (Claude Code)
-
-Zie de procedure in `agent-inrichting.md`, onder Projectmap-hook.
-
-| Claude Code-versie | Zelftest geslaagd | Lezen buiten de projectmap geeft een vraag | Lezen binnen de projectmap gaat door | Uitzondering in `.claude/toegestane-mappen.txt` werkt | Datum |
-| --- | --- | --- | --- | --- | --- |
-| | niet getest | niet getest | niet getest | niet getest | |
-
-## Controle op secrets vóór een commit
-
-| Computer of gebruiker | `pre-commit install` uitgevoerd | Test met een nep-secret geblokkeerd | Datum |
-| --- | --- | --- | --- |
-| | niet getest | niet getest | |

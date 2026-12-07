@@ -27,15 +27,21 @@ desktop of mobiel. Zonder interface is de stijl niet van toepassing.
 | Tekst | `#0F172A`, `#334155`, uitgeschakeld `#64748B` | Waargenomen |
 | Achtergronden | `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, `#E2E8F0`, lichtblauw `#F7F9FB` | Waargenomen |
 | Signaalkleuren | fout `#EA3D3D`, succes `#69BD86` | Waargenomen |
-| Logo's | Niet meegeleverd | Open punt: welke logo's mogen en willen we meeleveren? |
+| Logo's | Olympische en paralympische TeamNL-logo's mogen worden gebruikt | De basis levert nog geen logobestanden mee |
 
-Er is geen openbare huisstijlgids of logokit gevonden. De
-[merkenpagina van NOC*NSF](https://www.nocnsf.nl/over-nocnsf/beschermen-merken-nocstarnsf)
-geeft deze regels:
+**Logo's.** Projecten met de standaardrepo mogen de TeamNL-logo's gebruiken, in
+de olympische én de paralympische variant. De stijl is niet exclusief
+olympisch.
 
-- redactioneel gebruik van het logo is toegestaan;
-- commercieel of promotioneel gebruik vraagt toestemming van NOC*NSF;
-- de Olympische ringen en de Paralympische agitos mogen niet worden gebruikt.
+- Kies de variant die bij het project en de doelgroep past, of gebruik beide.
+  Neem niet vanzelf alleen de olympische variant.
+- Gebruik alleen officiële logobestanden. Maak een logo niet na en stel er geen
+  samen uit losse onderdelen.
+- Commercieel of promotioneel gebruik buiten TeamNL vraagt toestemming van
+  NOC*NSF, zie de
+  [merkenpagina van NOC*NSF](https://www.nocnsf.nl/over-nocnsf/beschermen-merken-nocstarnsf).
+
+Er is geen openbare huisstijlgids of logokit gevonden.
 
 De merkidentiteit kan veranderen in aanloop naar 2028. Controleer de waarden dus
 opnieuw voordat een product breed wordt verspreid.
@@ -79,9 +85,11 @@ onder meer Claude Code, Codex en GitHub Copilot.
 2. **Tokens vertalen.** Zet de tokens om naar het framework: CSS-variabelen,
    een thema-object of een stijlbestand. Zorg dat de code de tokens gebruikt en
    geen losse kleurwaarden.
-3. **Assets.** Zet geverifieerde assets in `assets/brand/`, met een README over
-   de herkomst en het gebruiksrecht. Zonder bevestigd logo gebruik je een
-   tekstmerk ('TeamNL' in het lettertype), geen nagemaakt logo.
+3. **Assets.** Zet officiële logobestanden en andere geverifieerde assets in
+   `assets/brand/`, met een README over de herkomst. Dat kan de olympische en
+   de paralympische variant van het TeamNL-logo zijn. Zijn er nog geen
+   logobestanden? Gebruik dan een tekstmerk ('TeamNL' in het lettertype), geen
+   nagemaakt logo.
 4. **Controle.** Controleer contrast en leesbaarheid, en bij web ook de mobiele
    breedte. Leg de stijlkeuzes vast in `docs/decisions.md` als ze afwijken van
    `design.md`.

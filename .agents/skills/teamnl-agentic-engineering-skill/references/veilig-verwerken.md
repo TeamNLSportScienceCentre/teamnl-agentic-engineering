@@ -3,18 +3,25 @@
 Leesblokkades en agent-hooks bepalen wat de agent mag openen. Ze houden niet tegen wat
 de code zelf naar buiten brengt. Een script kan een paspoortnummer naar het
 scherm printen, in een log zetten, in een tijdelijk bestand schrijven of in een
-foutmelding tonen. Bij risiconiveau gevoelig en hoog bouwt de agent daarom de
-maatregelen hieronder in de code zelf. Hij doet dat in de eerste bouwstappen die
-met data werken. Het risiconiveau staat in
-[data-afspraken.md](data-afspraken.md#risiconiveau).
+foutmelding tonen. Bij risiconiveau gevoelig en hoog stelt de skill daarom de
+maatregelen hieronder voor, in het
+[veiligheidsvoorstel](data-afspraken.md#het-veiligheidsvoorstel). De agent
+bouwt alleen de maatregelen in die de gebruiker kiest. Komt er eerder echte
+data, en kiest de gebruiker dan maatregelen? Bouw die dan in vóór het werk met
+die data. Het veiligheidsprofiel staat in
+[data-afspraken.md](data-afspraken.md#veiligheidsprofiel).
 
 | Maatregel | Gevoelig | Hoog |
 | --- | --- | --- |
-| 1. Paden via configuratie | Aanbevolen | Verplicht, met de echte-data-sleutel en een controle bij het starten |
-| 2. Alleen samenvattingen tonen | Verplicht | Verplicht |
-| 3. Foutmeldingen zonder waarden | Verplicht | Verplicht |
-| 4. Logfilter | Aanbevolen | Verplicht |
-| 5. Lektest | Aanbevolen | Verplicht |
+| 1. Paden via configuratie | Optioneel | Voorstellen, met de echte-data-sleutel en een controle bij het starten |
+| 2. Alleen samenvattingen tonen | Voorstellen | Voorstellen |
+| 3. Foutmeldingen zonder waarden | Voorstellen | Voorstellen |
+| 4. Logfilter | Optioneel | Voorstellen |
+| 5. Lektest | Optioneel | Voorstellen |
+
+'Voorstellen' betekent: neem de maatregel op in het voorstel en raad hem aan.
+'Optioneel' betekent: noem hem als mogelijkheid. Ingebouwd wordt alleen wat de
+gebruiker kiest.
 
 De voorbeelden zijn in Python. Werk je in een andere taal? Bouw dan dezelfde
 maatregelen. Vooral de lektest werkt in elke taal: draai het programma op nepdata

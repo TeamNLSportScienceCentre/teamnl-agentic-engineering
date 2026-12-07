@@ -7,9 +7,10 @@
 
 - In logs staan nooit secrets, persoonsgegevens of volledige brondata, ook niet
   in foutmeldingen.
-- Bij risiconiveau hoog staan de logs van echte runs niet hier, maar in
-  `LOG_DIR` buiten de repo. Een logfilter maskeert herkenbare persoonsnummers.
-  Zie `.agents/skills/teamnl-agentic-engineering-skill/references/veilig-verwerken.md`.
+- Is afgesproken dat logs van echte runs buiten de repo staan, bijvoorbeeld bij
+  risiconiveau hoog? Dan staan ze in `LOG_DIR`, niet hier. Een logfilter kan
+  herkenbare persoonsnummers maskeren. Zie
+  `.agents/skills/teamnl-agentic-engineering-skill/references/veilig-verwerken.md`.
 - Bewaartermijn en beheer: [nog vast te leggen; verwijder lokale logs na controle].
 - Geschoonde sessieverslagen staan niet hier, maar in `docs/handoffs/`.
 - Deel logs pas met een agent of collega nadat je ze hebt opgeschoond.

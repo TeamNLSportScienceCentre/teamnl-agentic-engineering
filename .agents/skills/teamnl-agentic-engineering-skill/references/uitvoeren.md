@@ -11,11 +11,13 @@ expliciet opdracht geeft om het uit te voeren. Zet in het plan de status op
 - **Werkstaat.** Bekijk de status van de werkmap, bijvoorbeeld met
   `git status`. Staan er wijzigingen die niet van jou zijn? Meld die dan en
   vraag of je eromheen moet werken. Ruim ze niet zelf op.
-- **Eerst de data-afspraken.** Is een stap afhankelijk van data-afspraken of
-  toegangsregels? Richt die dan eerst in, met de maatregelen van het
-  risiconiveau, en controleer ze. Zie [data-afspraken.md](data-afspraken.md),
-  [agent-inrichting.md](agent-inrichting.md) en
-  [veilig-verwerken.md](veilig-verwerken.md).
+- **Geen veiligheidsinstellingen vanzelf.** Het plan bevat geen
+  veiligheidsinstellingen, tenzij de gebruiker daar zelf om vroeg. Richt ze dus
+  niet in als onderdeel van de bouwstappen.
+- **Echte data.** Hangt een stap af van echte data, of wil de gebruiker echte
+  data in het project zetten? Meld dat dan en doe eerst het veiligheidsvoorstel,
+  zie sectie 8 van de centrale instructies. Wacht op de keuze van de gebruiker.
+  Tot dan werk je met fictieve data.
 - **Toegang.** Ontbreekt noodzakelijke toegang of toestemming? Voer dan alleen
   de stappen uit die daar niet van afhangen. Meld wat de gebruiker moet regelen.
 
@@ -26,8 +28,8 @@ expliciet opdracht geeft om het uit te voeren. Zet in het plan de status op
 2. **Uitvoeren.** Houd de wijziging klein en binnen de stap.
 3. **Controleren.**
    - Maak en draai passende automatische tests, met fictieve data.
-   - Draai bestaande tests opnieuw. Bij risiconiveau hoog hoort de lektest
-     daarbij. Faalt die? Herstel dan eerst het lek.
+   - Draai bestaande tests opnieuw. Heeft de gebruiker de lektest gekozen? Dan
+     hoort die daarbij. Faalt die? Herstel dan eerst het lek.
    - Zet ruwe testuitvoer in `logs/test/` als die bewaard moet worden.
    - Rapporteer alleen een geschoonde samenvatting.
 4. **Afvinken.** Vink de stap af in het plan en meld kort het resultaat en
@@ -108,6 +110,10 @@ laatste handoff kunnen vinden.
 Zijn alle stappen afgevinkt en zijn de minimale vereisten door de gebruiker
 getoetst?
 
+- **Veiligheidsvoorstel.** Doe het voorstel uit sectie 8 van de centrale
+  instructies, als dat nog niet is gedaan of als het profiel is veranderd.
+  Richt alleen in wat de gebruiker kiest, en test dat. Kiest de gebruiker niets?
+  Leg dat vast en ga verder.
 - Zet het plan op `afgerond op YYYY-MM-DD`.
 - Werk `AGENTS.md` bij.
 - Schrijf een handoff.

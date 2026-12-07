@@ -38,8 +38,9 @@ proberen met de fictieve voorbeelden in `data/example/`.]
 
 - Werkafspraken voor coding agents: `AGENTS.md`. Plannen: `docs/project/` en `specs/`.
 - Beslissingen: `docs/decisions.md`. Sessieverslagen: `docs/handoffs/`.
-- Controle op secrets vóór elke commit, eenmalig per computer:
-  `pip install pre-commit` en daarna `pre-commit install`.
+- [Alleen als de controle op secrets is gekozen:] Controle op secrets vóór elke
+  commit, eenmalig per computer: `pip install pre-commit` en daarna
+  `pre-commit install`.
 - Kopieer `.env.example` naar `.env` en vul je eigen waarden in, als het project
   configuratie nodig heeft. Deel `.env` nooit.
 - Gemaakt met de TeamNL-standaardrepo; de versie staat in `AGENTS.md`.

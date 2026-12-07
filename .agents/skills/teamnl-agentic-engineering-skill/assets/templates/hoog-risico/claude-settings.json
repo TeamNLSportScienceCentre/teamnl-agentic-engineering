@@ -21,11 +21,12 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Read|Grep|Glob|Bash|PowerShell",
+        "matcher": "Read|Write|Edit|MultiEdit|NotebookEdit|Grep|Glob|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PROJECT_DIR}/.agents/hooks/buiten-projectmap.py\" || exit 0",
+            "command": "python -I \"${CLAUDE_PROJECT_DIR}/.agents/hooks/buiten-projectmap.py\" || python3 -I \"${CLAUDE_PROJECT_DIR}/.agents/hooks/buiten-projectmap.py\"",
+            "onFailure": "block",
             "timeout": 10,
             "statusMessage": "Controle: binnen de projectmap?"
           }

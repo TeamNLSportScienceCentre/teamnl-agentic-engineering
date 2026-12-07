@@ -3,6 +3,223 @@
 De skill hoort bij de standaardrepo. Een project noteert de gebruikte versie in
 `AGENTS.md`, in de regel `TeamNL-basis:`.
 
+## Standaardrepo 1.4.0 · skill 2.4.0 · 7 december 2026
+
+Veiligheidsinstellingen alleen na expliciet akkoord, een versiecheck bij de
+start, en olympische én paralympische TeamNL-logo's. Deze uitgave bevat ook de
+projectmap-hook versie 2 en de wijzigingen van 26 november hieronder.
+
+**Veiligheid: niets automatisch**
+
+Naar aanleiding van feedback uit het gebruik stelt de skill geen
+veiligheidsinstellingen meer vanzelf in. Hij benoemt ze altijd expliciet, en
+richt ze alleen in na akkoord van de gebruiker.
+
+- **Basis zonder actieve instellingen.** `.claude/settings.json`,
+  `.agents/hooks/` en `.pre-commit-config.yaml` staan niet meer in de root. De
+  sjablonen blijven in `assets/templates/`. `AGENTS.md` meldt
+  'Veiligheidsinstellingen: geen' en heeft geen vaste leesregels meer.
+- **Veiligheidsprofiel in plaats van verplichte maatregelen.** Het risiconiveau
+  (laag, gevoelig of hoog) heet in het plan het veiligheidsprofiel, als
+  inschatting met de reden. Het stelt zelf niets in. De bouwstappen bevatten
+  geen leesblokkades, agent-hooks, Gitleaks of codemaatregelen meer. Bij
+  goedkeuring van het plan zegt de skill dat die goedkeuring geen akkoord is op
+  veiligheidsinstellingen.
+- **Nieuw: het veiligheidsvoorstel** (sectie 8 van de centrale instructies).
+  Een apart bericht met de kop 'Er is nog niets ingesteld', het profiel en de
+  instellingen die al actief zijn. Per maatregel staat erin wat die doet, wat
+  er verandert, wat de gebruiker merkt en wat de maatregel niet tegenhoudt. De
+  gebruiker kiest alle, een selectie of geen. Het voorstel komt aan het eind,
+  eerder zodra er echte data in het project komt, of op verzoek. Tot die keuze
+  werkt de agent met fictieve data.
+- **Bestaande instellingen blijven staan.** De skill noemt ze in het startbeeld
+  en wijzigt of verwijdert ze niet zonder akkoord. Een globale projectmap-hook
+  komt in het voorstel.
+- **Route Bestaand.** De scan van de Git-geschiedenis op secrets en de
+  toegangsregels zijn geen bouwstappen meer. Ze staan in het voorstel.
+- **Bewust behouden.** De skill opent zelf nog steeds geen `.env`,
+  `data/private/` of `media/private/`, en vraagt niet om secrets. `.gitignore`
+  houdt `.env`, privédata, logs en output buiten Git.
+- Bijgewerkt: de centrale instructies, alle routes, `data-afspraken.md`,
+  `agent-inrichting.md`, `veilig-verwerken.md`, `uitvoeren.md`,
+  `plan-van-aanpak.md`, `standaardrepo.md`, `installatie.md`, de sjablonen
+  (`AGENTS.md`, `agent-startcontrole.md`, `data-afspraken.md`, `env.example`,
+  `logs-README.md`, `README.md`), de voorbeeldplannen, README.md en de
+  acceptatietests (statische controle 8, scenario's 24 tot en met 26).
+
+**Versiecheck bij de start**
+
+- **Nieuw: sectie 0 en `references/versiecheck.md`.** Vóór de eerste vraag
+  haalt de skill het versienummer op uit de standaardrepo, en zonder toegang
+  daartoe uit de openbare cursusrepo. Hij gebruikt Git, met alleen de skillmap
+  en zonder inlogvraag. Is er een nieuwere versie? Dan vraagt hij of je die
+  eerst wilt installeren. Bijwerken vervangt alleen de skillmap en de
+  Claude-ingang, en het skillnummer in `AGENTS.md`. Daarna begint de skill
+  opnieuw. Lukt de controle niet, dan meldt hij dat in één zin.
+- Elke uitgave krijgt een hoger versienummer, anders ziet de versiecheck haar
+  niet. De cursusrepo moet de skill tegelijk krijgen.
+- Getest op Windows, in Git Bash en PowerShell 5.1: de standaardrepo met
+  toegang (7 s), de cursusrepo (3 s), en een repo zonder toegang (fout na 1 s,
+  zonder inlogvraag).
+- Acceptatietests: statische controle 9, scenario's 22 en 23.
+
+**Huisstijl**
+
+- De TeamNL-logo's mogen worden gebruikt, in de olympische én de paralympische
+  variant; de stijl is niet exclusief olympisch. De regel 'nooit de ringen of
+  agitos' is vervangen door: alleen officiële logobestanden, niet nagemaakt of
+  samengesteld. Bijgewerkt: `teamnl-stijl.md`, `design.md` en
+  `assets/brand/README.md`.
+
+**Checklist standaardrepository**
+
+- `docs/checklist-standaardrepository.pdf` is opnieuw opgemaakt voor 1.4.0, in
+  dezelfde opmaak. `.pre-commit-config.yaml` is optioneel en alleen na akkoord.
+  Thema 05 heet 'Agent- en veiligheidsinstellingen' en zegt dat leesblokkades en
+  agent-hooks er alleen na akkoord op het veiligheidsvoorstel komen. Thema 06
+  noemt de versiecheck. Thema 08 noemt de olympische en paralympische logo's.
+- De kop toont het olympische en het paralympische TeamNL-logo naast elkaar.
+  Het paralympische logo komt uit de officiële SVG op teamnl.org.
+
+**Basis opgeschoond**
+
+- Plannen, handoffs en beslissingen over het bouwen van de basis zelf zijn uit
+  `docs/` gehaald. Het ging om de plannen voor de projectmap-hook
+  (`docs/repo-updates/`), tien handoffs en de beslissingen B-001 tot en met
+  B-003. Nieuwe projecten erfden die anders. De geschiedenis staat in deze
+  CHANGELOG. `docs/decisions.md` is weer gelijk aan het sjabloon.
+- Acceptatietests: statische controle 10. De inleiding zegt nu dat
+  testuitkomsten in de oefenrepo blijven en niet in de basis.
+
+## Ook in 1.4.0 · 1 december 2026: projectmap-hook versie 2
+
+De hook is opnieuw geschreven, omdat elke reparatie van een onterechte vraag de
+volgende uitlokte. De hook van 26 november doorzocht alle commandotekst op iets
+dat op een pad leek. Versie 2 heeft één doel: een agent kijkt niet ongemerkt
+buiten de projectmap. Het script is ongeveer 450 regels plus zelftest, tegen
+1962 regels in de vorige versie. De punten van 26 november hieronder zijn
+historie.
+
+- **Bestandstools precies.** Read, Write, Edit, MultiEdit, NotebookEdit, Grep en
+  Glob worden op hun pad gecontroleerd. Write, Edit en NotebookEdit zijn nieuw.
+- **Shell: losse woorden in plaats van alle tekst.** Alleen een woord dat zelf
+  een pad is (absoluut, thuismap of met `..`) telt. Een programma dat je bij naam
+  aanroept, geeft nooit een vraag. Zoekpatronen, `echo`-argumenten en wat `cat`
+  via een heredoc wegschrijft, zijn tekst. In code voor een interpreter telt
+  alleen een string die zelf een pad is. Een `cd` die slaagt, telt mee voor wat
+  volgt, maar niet binnen `( )`, een pijp of `$( )`.
+- **Nieuw: `.agents/hooks/toegestane-programmas.txt`**, met sjabloon. Programma's
+  op deze lijst mogen ook met een volledig pad buiten de projectmap starten;
+  hun argumenten blijven gecontroleerd. Standaard: git, python, python3, py,
+  ffmpeg, ffprobe, node, npm, npx, pytest, uv, pip en pip3.
+- **Duidelijke melding.** De vraag noemt het woord uit het commando en het pad
+  waar het op uitkomt (`../data -> C:\...\data`). Voorheen stond er alleen een
+  absoluut pad, dat soms niet in het commando voorkwam.
+- **Grensbestanden.** Een bestandstool die de hook, de twee lijsten of
+  `.claude/settings*.json` wijzigt, geeft altijd een vraag.
+- **Fouten vallen op.** Een fout in de hook of onleesbare invoer geeft een vraag.
+  Het commando eindigt niet meer op `|| exit 0`; met `"onFailure": "block"`
+  blokkeert Claude Code de actie als Python of het script ontbreekt.
+- **Bewust niet:** paden die een script of variabele zelf opbouwt, en een `cd`
+  die door `&&` of `||` mogelijk wordt overgeslagen. Een hook die tekst leest,
+  kan dat niet betrouwbaar; daarvoor is een sandbox nodig.
+- Instellingen (basis en hoog risico), agent-inrichting, acceptatietests,
+  standaardrepo, README en AGENTS.md bijgewerkt.
+- Getest: zelftest 93/93 op Windows (Python 3.12) en 89/89 in WSL (Python
+  3.12.3); syntaxis geschikt voor Python 3.8. Daarnaast de 203 gevallen uit de
+  zelftest van de vorige versie: 187 gelijk, 9 bewuste missers (onder andere
+  overgeslagen cd's) en 7 extra vragen (Write buiten de projectmap, een
+  bestaand buitenpad als string in uitgevoerde code).
+- Praktijktest op 1 december 2026, Claude Code 2.1.323 op Windows 11 (VS Code),
+  18 stappen uit scenario 18. Programma's bij naam, een vertrouwd programma met
+  volledig pad, `cd` binnen de projectmap, en Read en PowerShell binnen de
+  projectmap gaven geen vraag. Read, Bash, Glob, PowerShell en Write buiten de
+  projectmap, een onbekend programma met volledig pad en een Edit van de lijst
+  gaven wel een vraag. Niet getest: een sessie in WSL en het gedrag als de hook
+  ontbreekt.
+- **"Agent-hook" in plaats van "hook".** Alleen "hook" bleek te algemeen: een
+  agent die je vraagt een hook in te stellen, denkt soms aan een Git-hook. De
+  skill, de sjablonen, README.md en `docs/agent-startcontrole.md` zeggen nu
+  "agent-hook". Paden, bestandsnamen, configuratiesleutels en namen als
+  projectmap-hook en beschermhook blijven gelijk.
+
+## Ook in 1.4.0 · 26 november 2026
+
+- Projectmap-hook en hook-sjabloon: herkenbare Python-invoer via een
+  Bash-heredoc wordt als Python geanalyseerd. URL-delen binnen opgeslagen
+  broncode veroorzaken daardoor geen onterechte melding van paden op C:.
+- De zelftest controleert ook padvariabelen, f-strings, uitvoerbare code,
+  shelluitbreidingen, onbekende invoer en opdrachten na de heredoc. De
+  toegestane mappen blijven gelijk. De shellcontrole blijft een heuristiek.
+- Aanvullende reparatie na een praktijkmelding: ook `cat >> bestand <<'EOF'`
+  schrijft letterlijke gegevens. URL-delen in die inhoud worden niet als
+  bestandspaden gemeld. Het doelpad, shelluitbreidingen zonder quotes en
+  opdrachten na de heredoc blijven gecontroleerd. Pipelines en onbekende
+  constructies houden de bestaande controle. Omleidingen vóór en na de
+  heredoc-aanduiding worden ondersteund.
+- Aanvullende reparatie voor opvolgende `cd`-opdrachten: relatieve paden worden
+  beoordeeld vanuit de herkenbare werkmap na een letterlijke cd naar een
+  bestaande map. Mogelijk overgeslagen opdrachten houden de eerdere werkmap
+  ook aan. Een pipeline of subshell verandert de buitenste werkmap niet.
+  Onbekende constructies blijven onder de bestaande heuristiek vallen.
+- Aanvullende reparatie voor HTTP-routes in Python: URL-literals bij bekende
+  TestClient-, httpx- en requests-clients gelden als URL. Imports en eenvoudige
+  clienttoekenningen moeten ondubbelzinnig zijn. Andere argumenten, bestanden,
+  onbekende clients en overschreven namen houden de gewone padcontrole.
+- Rechtstreeks op Windows getest vóór en na de reparatie met het zichtbare
+  screenshotfragment als JSON via stdin (LF en CRLF), de overige gemelde routes
+  apart synthetisch getest. De commandotekst en live modelaanroep zijn niet
+  uitgevoerd; echte bestandstoegang blijft een vraag geven.
+- Werkmap en resultaat worden per Bash-uitvoertak gevolgd. Een na `&&`
+  overgeslagen cd veroorzaakt geen onterechte buitenmap bij een latere opdracht
+  in dezelfde keten; na een puntkomma blijft die tak wel meetellen. Ook nog aan
+  te maken mappen, `2>&1`, `&>`, pipelines en `|&` worden meegenomen.
+- Letterlijke grep/rg-zoekpatronen (ook git grep) gelden als tekst. Bestandspaden,
+  patroonbestanden en shelluitbreidingen blijven gecontroleerd; onbekende opties
+  houden de gewone controle. Python-routevariabelen gelden alleen als URL als
+  ze eenmaal toegewezen zijn en alle gewone verwijzingen URL-argumenten zijn.
+- Het volledige opnamecommando uit de nieuwe praktijkmelding is als tekst vóór
+  en na de reparatie op Windows getest: de onterechte C:\Users-melding verdwijnt,
+  echte toegang buiten het project blijft vragen. Geen opname of ffmpeg gestart.
+- Git Bash-/tmp wordt op Windows met Git-cygpath naar de werkelijke map
+  vertaald en aan dezelfde toegestane mappen getoetst. Geen extra uitzondering.
+  Native Windows-Python, PowerShell en Read houden hun Windows-padbetekenis;
+  een onbekende of falende vertaler houdt de gewone controle. Een `..` binnen
+  een volledig absoluut pad wordt niet daarnaast als los relatief pad beoordeeld.
+- Volledig /tmp-screenshotcommando vóór/na als tekst via JSON op Windows getest,
+  met controles voor echte C:-paden, ontsnappen uit de tijdelijke map en een
+  vertaling buiten de toegestane mappen. Geen touch/find/date uitgevoerd.
+- Aanvulling voor geneste quotes in commandosubstituties: de /tmp-vertaling
+  herkent nu letterlijke shellpaden binnen en na `$(...)` met eigen quotes.
+  Windows-Python-broncode blijft tekst. De volledige nieuwe voortgangsvariant
+  is rechtstreeks vóór/na op Windows getest; zestien /tmp-controles slagen.
+- Getest: 170/170 gevallen op Windows en 168/168 op Linux, inclusief JSON via
+  stdin. Hook en sjabloon zijn identiek. Geen nieuwe praktijktest in een
+  lopende Claude Code-sessie.
+- Brede reparatie van onterechte meldingen, met kennis van shellsyntaxis,
+  werkmap en de betekenis van argumenten:
+  - Een pad onder een topmap die niet bestaat (`C:\api`, `/verhuizen`) geeft
+    geen vraag meer: daar kunnen geen gegevens staan. `/home`, `/Users` en
+    dergelijke blijven altijd gecontroleerd.
+  - Tekstargumenten zijn geen paden: commitberichten (`-m`, ook
+    `"$(cat <<'EOF' …)"`), gh-titels en -teksten, echo/printf/Write-Output,
+    zoekpatronen van grep, rg (ook met `-t`, `-g`, `--include`, `-A3`) en
+    Select-String, sed- en awk-scripts, en tekstbewerkingen in Python
+    (`s.replace(a, b)`). Bestandsargumenten en omleidingen blijven paden.
+  - `python -c` wordt als Python geanalyseerd, net als heredocs.
+  - Bash wordt als boom gelezen: subshells, `$(…)`, processubstitutie,
+    `pushd`/`popd` en `cd "$d"` in een for-lus met letterlijke waarden.
+  - PowerShell volgt `Set-Location`, `cd`, `Push-/Pop-Location`, here-strings
+    (ook `@'…'@ | python -`) en tekstargumenten.
+  - Een opdracht met onbekende uitkomst geldt als geslaagd. Een pad uit een
+    hypothetische fouttak (bijvoorbeeld als `cp` mislukt) geeft geen vraag meer.
+  - De aanroep probeert `python` en daarna `python3`, voor macOS en Linux.
+- Getest: 235/235 op Windows (Python 3.12 en 3.9) en 233/233 op Linux
+  (Python 3.12), plus de aanroep met alleen `python3`. Alle eerdere
+  praktijkcommando's slagen, met tegenvoorbeelden naar een bestaande map buiten
+  het project. macOS niet rechtstreeks getest; buiten de Git Bash-delen bevat
+  het script geen Windows-specifieke code.
+
 ## Standaardrepo 1.3.0 · skill 2.3.0 · 24 november 2026
 
 Beginnen met eigen bestanden. Een deelnemer kan een nieuw project starten in een

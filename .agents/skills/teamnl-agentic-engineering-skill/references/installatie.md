@@ -49,8 +49,9 @@ nodig? Meld dat vooraf, en vraag de rechten niet stilzwijgend aan.
 - Gebruik een aparte projectomgeving waar dat past, zoals een venv bij Python.
   Installeer niets globaal als het lokaal kan.
 - Ontwikkelhulpmiddelen staan los van wat de eindgebruiker nodig heeft. Een
-  voorbeeld is `pre-commit` voor de Gitleaks-controle. Zet ze in een aparte
-  sectie van de README, of achter een optie in het script.
+  voorbeeld is `pre-commit` voor de Gitleaks-controle, als de gebruiker die
+  heeft gekozen in het veiligheidsvoorstel. Zet ze in een aparte sectie van de
+  README, of achter een optie in het script.
 
 ## README en grenzen van de installatie
 

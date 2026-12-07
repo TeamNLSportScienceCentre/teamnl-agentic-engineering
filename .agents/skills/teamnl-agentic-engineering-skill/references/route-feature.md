@@ -91,14 +91,15 @@ alleen de verwijzing naar het actieve plan.
 
 Bestaande grenzen blijven gelden totdat een wijziging expliciet is afgesproken.
 Heeft de feature nieuwe bronnen of andere datatoegang nodig? Leg die afspraken
-dan vast in het plan, volgens [data-afspraken.md](data-afspraken.md). Bij de
-uitvoering richt je de instellingen in en controleer je ze, vóór het werk dat
-ervan afhangt. Verruim een grens nooit om de feature werkend te krijgen.
+dan vast in het plan, volgens [data-afspraken.md](data-afspraken.md). Verruim
+een grens nooit om de feature werkend te krijgen.
 
-Het [risiconiveau](data-afspraken.md#risiconiveau) van het project blijft
-gelden. Brengt de feature gevoeligere data binnen, bijvoorbeeld gezondheids- of
-identiteitsgegevens? Verhoog het niveau dan in het plan, zonder extra vraag. Zet
-de extra maatregelen in de eerste bouwstappen, vóór het werk met die data.
+Het [veiligheidsprofiel](data-afspraken.md#veiligheidsprofiel) van het project
+blijft gelden. Brengt de feature gevoeligere data binnen, bijvoorbeeld
+gezondheids- of identiteitsgegevens? Verhoog het profiel dan in het plan,
+zonder extra vraag. Zet geen veiligheidsinstellingen in de bouwstappen. Doe
+vóór het werk met die data een nieuw veiligheidsvoorstel, zie sectie 8 van de
+centrale instructies.
 
 ## Na goedkeuring
 
