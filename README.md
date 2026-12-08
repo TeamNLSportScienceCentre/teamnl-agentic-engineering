@@ -107,7 +107,7 @@ los van de appcode:
 |-- SKILL.md                              # Startbestand
 |-- teamnl-agentic-engineering-skill.md   # Centrale instructies
 |-- agents/openai.yaml
-|-- references/            # Routes, plansjablonen, data, agents, installatie, stijl
+|-- references/            # Routes, plansjablonen, data, agents, agent-hooks, installatie, stijl
 |-- assets/templates/      # Sjablonen voor projectbestanden
 |-- assets/checklist/      # Script en logo's voor de checklist-pdf (beheer)
 |-- CHANGELOG.md           # Versies van de skill

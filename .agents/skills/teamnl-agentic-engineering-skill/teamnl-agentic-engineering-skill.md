@@ -1,11 +1,11 @@
 ---
 name: teamnl-agentic-engineering-skill
-description: Begeleidt TeamNL-deelnemers langs drie routes. Je kunt een nieuw project starten vanuit de TeamNL-basisrepo, een bestaande repository op orde brengen of bijwerken, of een nieuwe feature ontwikkelen. De intake is kort of uitgebreid, met één vraag per beurt en optioneel suggesties. Levert een leesbaar plan-van-aanpak.md op de standaardlocatie. Na expliciete goedkeuring voert de skill het plan in kleine stappen uit, volgens de TeamNL-afspraken voor data, stijl, handoffs en beslissingen.
+description: Begeleidt TeamNL-deelnemers langs drie routes. Je kunt een nieuw project starten vanuit de TeamNL-basisrepo, een bestaande repository op orde brengen of bijwerken, of een nieuwe feature ontwikkelen. De intake is kort of uitgebreid, met één vraag per beurt en optioneel suggesties. Levert een leesbaar plan-van-aanpak.md op de standaardlocatie. Na expliciete goedkeuring voert de skill het plan in kleine stappen uit, volgens de TeamNL-afspraken voor data, stijl, handoffs en beslissingen. Helpt ook bij vragen over agent-hooks en andere veiligheidsinstellingen: uitleggen, voorstellen en pas na een keuze van de gebruiker instellen, afstellen of weghalen.
 ---
 
 # teamnl-agentic-engineering-skill
 
-Versie 2.4.0, onderdeel van de TeamNL-standaardrepo 1.4.0.
+Versie 2.5.0, onderdeel van de TeamNL-standaardrepo 1.5.0.
 
 Deze skill helpt een deelnemer bij drie soorten opdrachten:
 
@@ -391,6 +391,10 @@ codemaatregelen zoals de lektest, en veiligheidsregels in `AGENTS.md`.
   Meld dat dan en doe het voorstel op dat moment, vóór het werk met die data.
   Tot de gebruiker heeft gekozen, werk je met fictieve data.
 - **Op verzoek.** Vraagt de gebruiker er zelf om? Doe het voorstel dan direct.
+- **Vragen over agent-hooks.** Vraagt de gebruiker hoe agent-hooks werken, wil
+  hij er een instellen, bijstellen of weghalen, of geeft een agent-hook
+  onterechte vragen? Volg dan [hooks-instellen.md](references/hooks-instellen.md).
+  Ook dan stel je alleen iets in of wijzig je alleen iets na een expliciete keuze.
 - **Niet opnieuw.** Is het voorstel al gedaan? Doe het alleen opnieuw als het
   profiel verandert, als er een nieuwe bron komt of als de gebruiker erom vraagt.
 
@@ -437,6 +441,10 @@ codemaatregelen zoals de lektest, en veiligheidsregels in `AGENTS.md`.
   project, niet in de instellingen van de gebruiker. Zo geldt die alleen waar
   hij is afgesproken. Staat er een globale versie van de projectmap-hook? Noem
   dat in het veiligheidsvoorstel, met het voorstel om die te verwijderen.
+- **Werken met de projectmap-hook.** Gebruik relatieve paden, schrijf bestanden
+  met de bestandstools in plaats van via de shell, en zeg vooraf waarom je
+  buiten de repo gaat. Omzeil de agent-hook nooit, bijvoorbeeld met een pad uit
+  een variabele. Zie [hooks-instellen.md](references/hooks-instellen.md#werkwijze-van-de-agent-met-de-projectmap-hook).
 - **Installeren.** Wil je iets installeren of buiten de repository wijzigen?
   Toon dan eerst wat er gebeurt en wacht op akkoord. Houd tijdens de uitvoering
   zichtbaar wat er gebeurt. Zie [installatie.md](references/installatie.md).

@@ -137,7 +137,7 @@ hoort in `AGENTS.md` of `docs/`.
 `AGENTS.md` bevat een regel als deze:
 
 ```text
-- TeamNL-basis: standaardrepo 1.4.0 (teamnl-agentic-engineering-skill 2.4.0), overgenomen op YYYY-MM-DD.
+- TeamNL-basis: standaardrepo 1.5.0 (teamnl-agentic-engineering-skill 2.5.0), overgenomen op YYYY-MM-DD.
 ```
 
 De versiegeschiedenis staat in de `CHANGELOG.md` van de skill.

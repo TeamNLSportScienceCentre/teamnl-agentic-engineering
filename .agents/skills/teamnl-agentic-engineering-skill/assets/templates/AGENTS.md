@@ -8,7 +8,7 @@ naar de details. Uitleg voor mensen staat in `README.md`.
 - Status: nog niet ingericht. Stel voor om eerst de teamnl-agentic-engineering-skill te starten (route Nieuw project), voordat je iets bouwt.
 - Doel: nog niet vastgelegd.
 - Actief plan: nog geen.
-- TeamNL-basis: standaardrepo 1.4.0 (teamnl-agentic-engineering-skill 2.4.0).
+- TeamNL-basis: standaardrepo 1.5.0 (teamnl-agentic-engineering-skill 2.5.0).
 - Voorbeelden: bestanden met `status: voorbeeld` of met `voorbeeld` in de naam komen uit de basis. Ze laten het format zien en zijn geen projectbestanden of actieve plannen.
 
 ## Bij elke nieuwe sessie eerst lezen

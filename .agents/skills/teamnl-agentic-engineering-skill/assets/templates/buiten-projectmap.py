@@ -543,6 +543,15 @@ def zelftest():
             ("awk-programma met pad als tekst", sh("awk '{print \"../elders\"}' README.md"), False),
             ("commitbericht via heredoc in $(...)",
              sh(f"git commit -m \"$(cat <<'EOF'\nVolg cd ../../.. en {E}/x.txt\nEOF\n)\" && git status"), False),
+            # Praktijk 8 december: tekst die op een pad lijkt, gaf in een oudere versie steeds een vraag
+            ("JS-string '/lob' in cat-heredoc", sh("cat > data/a.ts <<'EOF'\nconst a = x.lob ? '/lob' : '';\nEOF"), False),
+            ("routes en '/lob' in Python-heredoc",
+             sh("python - <<'EOF'\ns = \"fetch('/api/highscore'); const a = '/lob';\"\nEOF"), False),
+            ("doctekst met Windows-paden in Python-heredoc",
+             sh("python - <<'EOF'\ns = '''Een vraag om `C:\\\\lob` of `C:\\\\dev`.'''\nEOF"), False),
+            ("sed met '/lob'", sh("sed -i \"s|'/lob'|'/x'|\" data/a.ts"), False),
+            ("echo van een route", sh("echo '/s/abc'"), False),
+            ("cd naar de projectmap met absoluut pad", sh(f'cd "{project}" && ls data'), False),
             # Shell: buiten de projectmap
             ("cat buiten", sh(f'cat "{E}/x.txt"'), True),
             ("ls omhoog", sh("ls .."), True),
@@ -587,6 +596,7 @@ def zelftest():
                 ("Git Bash-pad buiten", sh("ls /c" + E[2:]), True),
                 ("Python-heredoc leest C:-pad", sh(f"python - <<'EOF'\nopen(r'{elders}\\x.txt')\nEOF"), True),
                 ("/api als Windows-pad bestaat niet", sh("curl localhost:8000 && echo /api/v1"), False),
+                ("Python-literal naar een map die niet bestaat", sh("python - <<'EOF'\nx = 'C:/lob/a'\nEOF"), False),
             ]
 
         fouten = 0
@@ -606,6 +616,18 @@ def zelftest():
         if win:
             losse.append(("Git Bash /tmp is de tijdelijke map",
                           binnen(norm("/tmp/x", project, home, "Bash"), os.path.realpath(tempfile.gettempdir()))))
+            # Windows zet TEMP vaak in de korte 8.3-vorm (C:\Users\NAAMNA~1\...). Lang en kort pad
+            # in de tijdelijke map geven allebei geen vraag (praktijk 8 december).
+            import ctypes
+            lang = os.path.join(basis, "tijdelijke-map-met-lange-naam")
+            os.makedirs(lang, exist_ok=True)
+            buffer = ctypes.create_unicode_buffer(1024)
+            n = ctypes.windll.kernel32.GetShortPathNameW(lang, buffer, 1024)
+            kort = buffer.value if 0 < n < 1024 else lang
+            env_kort = dict(env, TEMP=kort)
+            losse.append(("tijdelijke map via TEMP in korte 8.3-vorm",
+                          beoordeel(geval("Read", {"file_path": os.path.join(lang, "x.txt")}), env_kort, home) is None
+                          and beoordeel(sh(f'ls "{kort}"'), env_kort, home) is None))
         for naam, goed in losse:
             if not goed:
                 fouten += 1

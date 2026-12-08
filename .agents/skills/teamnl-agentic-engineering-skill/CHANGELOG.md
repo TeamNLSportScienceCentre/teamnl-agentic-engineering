@@ -3,6 +3,35 @@
 De skill hoort bij de standaardrepo. Een project noteert de gebruikte versie in
 `AGENTS.md`, in de regel `TeamNL-basis:`.
 
+## Standaardrepo 1.5.0 · skill 2.5.0 · 8 december 2026
+
+De skill weet nu ook hoe je agent-hooks in de praktijk instelt, afstelt en
+bijstelt. De basis blijft een leeg canvas: er staat niets ingesteld, en de
+gebruiker beslist over elke agent-hook.
+
+- **Nieuw: `references/hooks-instellen.md`.** Wat je doet als de gebruiker naar
+  hooks vraagt, inrichten na akkoord, een onterechte toestemmingsvraag
+  oplossen, de werkwijze van de agent met de projectmap-hook, en bijstellen of
+  weghalen op verzoek. Met een tabel van praktijkgevallen.
+- **De skill verwijst ernaar.** Vanuit sectie 8 (vragen over agent-hooks) en
+  sectie 9 (werken met de projectmap-hook) van de centrale instructies, en
+  vanuit `agent-inrichting.md`. De beschrijving van de skill noemt nu ook
+  vragen over agent-hooks, zodat de skill daarbij start.
+- **Projectmap-hook: zelftest uitgebreid** met de praktijkgevallen uit een
+  project met een oudere kopie van de agent-hook (101 gevallen, was 93):
+  - een JavaScript-string als `'/lob'` in een heredoc;
+  - routes en documentatietekst met Windows-paden in een Python-heredoc;
+  - `sed` en `echo` met een route;
+  - `cd` naar de projectmap met een absoluut pad;
+  - de tijdelijke map via een korte 8.3-naam.
+
+  De werking van de agent-hook is niet veranderd: versie 2 handelde deze gevallen
+  al goed af.
+- **Werkafspraken voor de agent.** Relatieve paden, bestanden schrijven met de
+  bestandstools in plaats van via de shell, vooraf zeggen waarom je buiten de
+  repo gaat, en de agent-hook nooit omzeilen.
+- **Acceptatietests:** scenario 27, hooks op verzoek en een onterechte vraag.
+
 ## Standaardrepo 1.4.0 · skill 2.4.0 · 7 december 2026
 
 Veiligheidsinstellingen alleen na expliciet akkoord, een versiecheck bij de

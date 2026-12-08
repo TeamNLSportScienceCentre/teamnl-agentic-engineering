@@ -189,6 +189,10 @@ again" helpt hier niet: de agent-hook draait vóór elke vraag opnieuw.
 - **Andere agents.** Codex en Vibe gebruiken deze agent-hook niet. Daar begrenst de
   map waarin je de agent start wat hij ziet, zie de tabel hierboven.
 
+**Afstellen en bijstellen.** Vraagt de agent-hook onterecht om toestemming? Wil de
+gebruiker een uitzondering, of de agent-hook weer weghalen? Of wil je weten hoe je
+als agent werkt zonder onnodige vragen? Zie [hooks-instellen.md](hooks-instellen.md).
+
 ## Bescherming bij risiconiveau hoog
 
 Bij risiconiveau hoog bevat het veiligheidsvoorstel de sjablonen uit
