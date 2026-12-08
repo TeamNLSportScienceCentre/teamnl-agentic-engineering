@@ -80,6 +80,10 @@ richt ze alleen in na akkoord van de gebruiker.
   noemt de versiecheck. Thema 08 noemt de olympische en paralympische logo's.
 - De kop toont het olympische en het paralympische TeamNL-logo naast elkaar.
   Het paralympische logo komt uit de officiële SVG op teamnl.org.
+- **Nieuw: `assets/checklist/`.** Het script `maak-checklist.py` maakt de pdf
+  opnieuw. Versie en datum haalt het zelf uit de skill en de CHANGELOG. De
+  logo's en een README voor beheerders staan ernaast. Eerder stond de bron van
+  de pdf niet in de repo.
 
 **Basis opgeschoond**
 

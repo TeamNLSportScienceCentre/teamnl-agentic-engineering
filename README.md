@@ -109,6 +109,7 @@ los van de appcode:
 |-- agents/openai.yaml
 |-- references/            # Routes, plansjablonen, data, agents, installatie, stijl
 |-- assets/templates/      # Sjablonen voor projectbestanden
+|-- assets/checklist/      # Script en logo's voor de checklist-pdf (beheer)
 |-- CHANGELOG.md           # Versies van de skill
 `-- acceptatietests.md     # Tests voor beheerders
 ```

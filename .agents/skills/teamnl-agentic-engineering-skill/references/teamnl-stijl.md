@@ -27,7 +27,7 @@ desktop of mobiel. Zonder interface is de stijl niet van toepassing.
 | Tekst | `#0F172A`, `#334155`, uitgeschakeld `#64748B` | Waargenomen |
 | Achtergronden | `#FFFFFF`, `#F8FAFC`, `#F1F5F9`, `#E2E8F0`, lichtblauw `#F7F9FB` | Waargenomen |
 | Signaalkleuren | fout `#EA3D3D`, succes `#69BD86` | Waargenomen |
-| Logo's | Olympische en paralympische TeamNL-logo's mogen worden gebruikt | De basis levert nog geen logobestanden mee |
+| Logo's | Olympische en paralympische TeamNL-logo's mogen worden gebruikt | De basis levert geen logobestanden voor projecten mee; die in `assets/checklist/` zijn alleen voor de checklist |
 
 **Logo's.** Projecten met de standaardrepo mogen de TeamNL-logo's gebruiken, in
 de olympische én de paralympische variant. De stijl is niet exclusief

@@ -28,12 +28,14 @@ data. De scenario's met het verwachte gedrag staan in
 [acceptatietests.md](../.agents/skills/teamnl-agentic-engineering-skill/acceptatietests.md).
 Begin met deze:
 
-1. **Scenario 1.** Een oefenmap zonder eigen bestanden: de eerste reactie vat
-   samen wat de skill ziet en vraagt in één beurt naar de route, de variant en
-   de suggestiemodus, met knoppen als die er zijn en anders als tekst.
+1. **Scenario 1.** Een oefenmap zonder eigen bestanden: de skill doet eerst de
+   versiecheck en noemt zijn versie. Daarna vat hij samen wat hij ziet en vraagt
+   hij in één beurt naar de route, de variant en de suggestiemodus, met knoppen
+   als die er zijn en anders als tekst.
 2. **Scenario 2.** Nieuw project, Kort, een dashboard voor een verzonnen
    sportteam: één vraag per beurt, het plan past op één A4 en staat volledig in
-   het gesprek. Vóór goedkeuring verandert er niets behalve het plan.
+   het gesprek. Vóór goedkeuring verandert er niets behalve het plan. Het plan
+   noemt een veiligheidsprofiel, maar stelt geen veiligheidsinstellingen in.
 3. **Scenario 19.** Een oefenmap met een fictieve notitie, een script en een
    databestand: de skill noemt het databestand alleen als soort, vraagt eerst
    waarvoor de bestanden zijn en zet ze met een rol en een plek in het plan.

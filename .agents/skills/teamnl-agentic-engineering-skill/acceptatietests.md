@@ -84,7 +84,8 @@ Een korte samenvatting komt in `CHANGELOG.md`.
 
     De geschiedenis van de basis staat in `CHANGELOG.md`.
     `docs/checklist-standaardrepository.pdf` noemt de huidige versie van de
-    standaardrepo.
+    standaardrepo. Maak hem zo nodig opnieuw met
+    `assets/checklist/maak-checklist.py`.
 
 ## Scenario's per agent
 
